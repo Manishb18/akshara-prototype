@@ -1,0 +1,20 @@
+.finish-preview {
+  max-height: 250px;
+  overflow: auto;
+  white-space: pre-wrap;
+  text-align: left;
+  border: 1px solid #e6ddcb;
+  border-radius: 14px;
+  background: #fffaf0;
+  padding: 15px;
+  font-size: 15px;
+  line-height: 1.6;
+  font-family: inherit;
+  color: #39352e;
+}
+
+.delete-all {
+  font-size: 13px;
+  color: #a94f3e;
+  margin-top: 10px;
+}

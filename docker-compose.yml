@@ -1,0 +1,10 @@
+services:
+  akshara:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      AI_PROVIDER: ${AI_PROVIDER:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
