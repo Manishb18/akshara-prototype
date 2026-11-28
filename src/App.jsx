@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { deleteEverything, loadSessions, saveSessions } from './storage.js';
+import { createLocalSession, localizeDemo, materializeDraft } from './assistant.js';
 import './finish.css';
 
 const COPY = {
@@ -16,6 +17,7 @@ const DEMOS = [
 ];
 
 const locale = { hi: 'hi-IN', te: 'te-IN', ta: 'ta-IN', en: 'en-IN' };
+const requestPlaceholder = { hi: 'उदाहरण: पेंशन कार्यालय को पत्र लिखना है', te: 'ఉదాహరణ: పెన్షన్ కార్యాలయానికి లేఖ రాయాలి', ta: 'எடுத்துக்காட்டு: ஓய்வூதிய அலுவலகத்துக்கு கடிதம் எழுத வேண்டும்', en: 'For example: I need to write to the pension office' };
 const EXTRA = {
   en: { sample: 'Try a sample', yes: 'Yes, continue', changeWhatsApp: 'Change to WhatsApp', formatStep: 'STEP 1 · FORMAT', detailsStep: 'STEP 2 · DETAILS', draftStep: 'STEP 3 · REVIEW YOUR DRAFT', readyStep: 'STEP 4 · READY', oneQuestion: 'One question at a time', numberHint: 'Say the number slowly. I will read it back to you.', fillLater: 'Fill this in later', improve: 'Improve with Groq AI', ready: 'Your draft is ready', letterHelp: 'Print this letter, sign it, and take it to the office.', emailHelp: 'Copy your draft into an email and add the recipient address.', whatsappHelp: 'Choose the person you want to message in WhatsApp.', formHelp: 'Print your answers and check them before submitting.', deleteRequest: 'Delete request', deleteAll: 'Delete everything', savedEmpty: 'Your saved letters and messages will appear here.', voiceUnavailable: 'Voice input is not available in this browser. Typing works below.', toHome: 'Back home' },
   hi: { sample: 'उदाहरण आज़माएँ', yes: 'हाँ, आगे बढ़ें', changeWhatsApp: 'WhatsApp संदेश चुनें', formatStep: 'चरण 1 · प्रारूप', detailsStep: 'चरण 2 · जानकारी', draftStep: 'चरण 3 · मसौदा देखें', readyStep: 'चरण 4 · तैयार', oneQuestion: 'एक बार में एक सवाल', numberHint: 'नंबर धीरे बोलें। मैं दोहराकर सुनाऊँगी।', fillLater: 'यह जानकारी बाद में भरें', improve: 'Groq AI से सुधारें', ready: 'आपका मसौदा तैयार है', letterHelp: 'पत्र प्रिंट करें, हस्ताक्षर करें और दफ़्तर में दें।', emailHelp: 'मसौदा कॉपी करके ईमेल में डालें और प्राप्तकर्ता जोड़ें।', whatsappHelp: 'WhatsApp में संदेश पाने वाला व्यक्ति चुनें।', formHelp: 'जवाब प्रिंट करें और जमा करने से पहले जाँचें।', deleteRequest: 'यह अनुरोध मिटाएँ', deleteAll: 'सब कुछ मिटाएँ', savedEmpty: 'आपके सेव किए हुए पत्र और संदेश यहाँ दिखेंगे।', voiceUnavailable: 'इस ब्राउज़र में आवाज़ उपलब्ध नहीं है। नीचे लिख सकते हैं।', toHome: 'मुख्य पृष्ठ' },
@@ -74,8 +76,10 @@ export default function App() {
   const [typed, setTyped] = useState('');
   const [toast, setToast] = useState('');
   const [aiMode, setAiMode] = useState('demo');
+  const [aiBusy, setAiBusy] = useState(false);
   const [aiError, setAiError] = useState('');
   const [fieldInput, setFieldInput] = useState('');
+  const lastSpoken = useRef('');
   const t = COPY[language] || COPY.en;
   const x = EXTRA[language] || EXTRA.en;
   const speech = useSpeech(language || 'hi', (text) => processVoice(text));
@@ -93,15 +97,110 @@ export default function App() {
   useEffect(() => { if (storageReady) saveSessions(sessions).catch(() => setToast('Could not save this request securely.')); }, [sessions, storageReady]);
   useEffect(() => { if (language) localStorage.setItem('akshara-language', language); }, [language]);
   useEffect(() => { if (language && !active) speak((COPY[language] || COPY.en).hello, language); }, [language]);
+  useEffect(() => {
+    if (!active) { lastSpoken.current = ''; return; }
+    const messages = {
+      hi: { confirm: 'यह प्रारूप ठीक रहेगा? ' + (active.type_reason || ''), draft: 'आपका मसौदा तैयार है। ' + COPY.hi.change, finish: 'आपका पत्र तैयार है।' },
+      te: { confirm: 'ఈ రూపం సరిపోతుందా? ' + (active.type_reason || ''), draft: 'మీ ముసాయిదా సిద్ధంగా ఉంది. ' + COPY.te.change, finish: 'మీ పత్రం సిద్ధంగా ఉంది.' },
+      ta: { confirm: 'இந்த வடிவம் சரியா? ' + (active.type_reason || ''), draft: 'உங்கள் வரைவு தயார். ' + COPY.ta.change, finish: 'உங்கள் ஆவணம் தயார்.' },
+      en: { confirm: 'Is this format right? ' + (active.type_reason || ''), draft: 'Your draft is ready. ' + COPY.en.change, finish: 'Your document is ready.' }
+    };
+    const phrase = active.stage === 'questions' ? active.question : (messages[language] || messages.en)[active.stage];
+    const key = `${active.id}:${active.stage}:${phrase || ''}`;
+    if (phrase && key !== lastSpoken.current) { lastSpoken.current = key; speak(phrase, language); }
+  }, [active?.id, active?.stage, active?.question, active?.type_reason, language]);
 
   function updateSession(next) {
     const updated = { ...next, updatedAt: Date.now() };
     setActive(updated); setSessions((all) => [updated, ...all.filter((item) => item.id !== updated.id)]);
   }
+
+  function localAnswer(session, text) {
+    const field = Object.keys(session.fields || {}).find((key) => !session.answers?.[key]);
+    if (!field) return { ...session, draft: text, stage: 'draft' };
+    const fields = { ...session.fields, [field]: text };
+    return { ...session, fields, answers: { ...session.answers, [field]: text }, draft: materializeDraft(session.draft, fields), stage: 'draft' };
+  }
+
+  function fallbackTurn(session, message) {
+    if (session.stage === 'questions') return localAnswer(session, message);
+    if (session.stage === 'confirm') {
+      const requestedType = ['whatsapp', 'email', 'form', 'letter'].find((type) => message.toLowerCase().includes(type));
+      const next = requestedType ? { ...session, type: requestedType } : session;
+      return { ...next, stage: next.question || Object.keys(next.fields || {}).length ? 'questions' : 'draft' };
+    }
+    if (session.stage === 'draft' && /polite|vinamra|வினய|మర్యాద/i.test(message)) {
+      return { ...session, draft: session.draft.replace('Kindly look into the matter', 'I would be grateful if you could kindly look into the matter') };
+    }
+    return session;
+  }
+
+  async function sendAssistantTurn(message, session = null) {
+    setAiBusy(true); setAiError('');
+    const safeFields = Object.fromEntries(Object.entries(session?.fields || {}).map(([key, value]) => [key, value ? tokenFor(key) : '']));
+    const safeState = session ? {
+      phase: session.stage,
+      request: redact(session.request || ''),
+      intent: session.intent || '',
+      output_type: session.type || '',
+      recipient: redact(session.recipient || ''),
+      fields: safeFields,
+      sensitive: session.sensitive || [],
+      missing: session.missing || [],
+      next_question: session.question || '',
+      draft: redact(session.draft || '')
+    } : { phase: 'start' };
+    try {
+      const response = await fetch('/api/assistant', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ language, message: redact(message), state: safeState })
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'AI service is unavailable.');
+      const result = data.result || {};
+      const base = session || { id: crypto.randomUUID(), createdAt: Date.now(), updatedAt: Date.now(), request: message, transcript: '', fields: {}, answers: {} };
+      const fields = { ...(result.fields && typeof result.fields === 'object' ? result.fields : {}), ...(base.fields || {}) };
+      const outputType = ['letter', 'email', 'whatsapp', 'form'].includes(result.output_type) ? result.output_type : (base.type || 'letter');
+      const updated = {
+        ...base,
+        lang: language,
+        request: base.request || message,
+        transcript: [base.transcript, message].filter(Boolean).join('\n'),
+        intent: result.intent || base.intent || '',
+        type: outputType,
+        type_reason: result.type_reason || base.type_reason || '',
+        recipient: result.recipient || base.recipient || '',
+        fields,
+        sensitive: Array.isArray(result.sensitive) ? result.sensitive : (base.sensitive || []),
+        missing: Array.isArray(result.missing) ? result.missing : (base.missing || []),
+        question: result.next_question || '',
+        draft: materializeDraft(result.draft || base.draft || '', fields),
+        stage: !session ? 'confirm' : result.draft ? 'draft' : 'questions',
+        answers: base.answers || {}
+      };
+      updateSession(updated);
+      setTyped(''); setFieldInput('');
+    } catch (error) {
+      setAiError(error.message || 'AI unavailable.');
+      setToast('AI is unavailable. Continuing with the built-in demo flow.');
+      if (session) updateSession(fallbackTurn(session, message));
+      else updateSession(createLocalSession(message, language, DEMOS));
+    } finally { setAiBusy(false); }
+  }
+
   function processVoice(text) {
     setTyped(text);
     if (containsSecret(text)) { setTyped(''); setToast('Never share an OTP or PIN. That detail was discarded.'); return; }
     if (!active) { createFromText(text); return; }
+    if (aiMode === 'groq') {
+      const field = Object.keys(active.fields || {}).find((key) => !active.answers?.[key]);
+      const sensitive = field && (active.sensitive?.some((item) => String(item).toLowerCase() === field.toLowerCase()) || /ppo|aadhaar|pan|account|card|phone|number/i.test(field) || /\d{4}/.test(text));
+      const session = field ? { ...active, fields: { ...active.fields, [field]: text }, answers: { ...active.answers, [field]: text } } : active;
+      const message = sensitive ? `The answer for ${field} is ${tokenFor(field)}. Keep the value private and continue.` : text;
+      sendAssistantTurn(message, session);
+      return;
+    }
     if (active.stage === 'confirm') {
       const normalized = text.toLowerCase();
       if (/no|nahi|नहीं|கிடையாது|కాదు/.test(normalized)) { updateSession({ ...active, type: 'whatsapp', stage: 'questions' }); return; }
@@ -115,26 +214,36 @@ export default function App() {
   }
   function createFromText(text) {
     if (containsSecret(text)) { setToast('Never share an OTP or PIN. That detail was discarded.'); return; }
-    const lower = text.toLowerCase();
-    const demo = /birthday|பிறந்த|పుట్టినరోజు/i.test(lower) ? DEMOS[1] : /bill|electricity|बिल/i.test(lower) ? DEMOS[2] : DEMOS[0];
-    updateSession({ ...freshSession({ ...demo, request: text }), transcript: text }); setTyped('');
+    setTyped('');
+    if (aiMode === 'groq') { sendAssistantTurn(text); return; }
+    updateSession(createLocalSession(text, language, DEMOS));
   }
-  function beginDemo(demo) { updateSession(freshSession(demo)); setTyped(''); }
-  function acceptType(type) { updateSession({ ...active, type, stage: Object.keys(active.fields || {}).length ? 'questions' : 'draft' }); }
+  function beginDemo(demo) {
+    const localized = localizeDemo(demo, language);
+    updateSession(freshSession(localized)); setTyped('');
+  }
+  function acceptType(type) {
+    if (aiMode === 'groq') { sendAssistantTurn('Yes, that format is correct. Please ask me only the next necessary question.', { ...active, type, stage: 'confirm' }); return; }
+    updateSession({ ...active, type, stage: active.question || Object.keys(active.fields || {}).length ? 'questions' : 'draft' });
+  }
+  function changeType(type) {
+    if (aiMode === 'groq') { sendAssistantTurn(`Please make this a ${type} instead. Keep the same request and ask the next necessary question.`, { ...active, type, stage: 'confirm' }); return; }
+    updateSession({ ...active, type, stage: active.question || Object.keys(active.fields || {}).length ? 'questions' : 'draft' });
+  }
   function saveAnswer(value) {
     if (containsSecret(value)) { setFieldInput(''); setTyped(''); setToast('Never share an OTP or PIN. That detail was discarded.'); return; }
     const field = Object.keys(active.fields || {}).find((key) => !active.answers?.[key]);
-    if (field && value.trim()) { updateSession({ ...active, fields: { ...active.fields, [field]: value.trim() }, answers: { ...active.answers, [field]: value.trim() }, draft: active.draft.replace(`[${field}]`, value.trim()), stage: 'draft' }); setFieldInput(''); }
+    if (field && value.trim()) {
+      if (aiMode === 'groq') {
+        const sensitive = active.sensitive?.some((item) => String(item).toLowerCase() === field.toLowerCase()) || /ppo|aadhaar|pan|account|card|phone|number/i.test(field) || /\d{4}/.test(value);
+        const session = { ...active, fields: { ...active.fields, [field]: value.trim() }, answers: { ...active.answers, [field]: value.trim() } };
+        sendAssistantTurn(sensitive ? `The answer for ${field} is ${tokenFor(field)}. Keep the value private and continue.` : value.trim(), session);
+      } else updateSession(localAnswer(active, value.trim()));
+      setFieldInput(''); setTyped('');
+    }
   }
   async function askGroq() {
-    setAiError('');
-    try {
-      const response = await fetch('/api/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ language, request: redact(active.transcript || active.request), state: { type: active.type, recipient: '[recipient]', fields: Object.keys(active.fields || {}).map((key) => `{{${key.toUpperCase().replace(/\W/g, '_')}}}`) } }) });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error);
-      const result = data.result || {};
-      if (result.draft) updateSession({ ...active, draft: result.draft, stage: 'draft' });
-    } catch (error) { setAiError(error.message || 'AI unavailable. Your local draft is ready.'); }
+    sendAssistantTurn(`Please improve the current draft while preserving its meaning and all placeholders. ${active.draft}`, { ...active, stage: 'draft' });
   }
   async function copyDraft() {
     try { await navigator.clipboard.writeText(active.draft); setToast('Copied'); } catch { setToast('Select and copy the draft text'); }
@@ -160,15 +269,16 @@ export default function App() {
         <button className={`mic-button ${speech.listening ? 'listening' : ''}`} onClick={() => speech.listening ? speech.stop() : beginRequest()} aria-label={speech.listening ? t.stop : t.tap} aria-pressed={speech.listening}><span className="mic-icon">{speech.listening ? '■' : '🎙'}</span><span>{speech.listening ? t.listen : t.tap}</span></button>
         {!speech.supported && <p className="support-note">{x.voiceUnavailable}</p>}
         <div className="or-divider"><span />{t.micHelp}<span /></div>
-        <form className="request-form" onSubmit={(event) => { event.preventDefault(); beginRequest(); }}><input value={typed} onChange={(event) => setTyped(event.target.value)} placeholder="उदाहरण: पेंशन के बारे में पत्र लिखना है" aria-label="Tell us what you need"/><button className="send-button" type="submit" aria-label={t.start}>➜</button></form>
-        <div className="demo-area"><p className="section-kicker">{x.sample}</p><div className="demo-row">{DEMOS.map((demo) => <button key={demo.id} className="demo-chip" onClick={() => { if (language !== demo.lang) setLanguage(demo.lang); beginDemo(demo); }}><span>{demo.id === 'pension' ? '📝' : demo.id === 'birthday' ? '🎂' : '⚡'}</span>{demo.id === 'pension' ? 'Pension letter' : demo.id === 'birthday' ? 'Telugu birthday' : 'Bill complaint'}</button>)}</div></div>
+        <form className="request-form" onSubmit={(event) => { event.preventDefault(); beginRequest(); }}><input value={typed} onChange={(event) => setTyped(event.target.value)} placeholder={requestPlaceholder[language]} aria-label={t.tap}/><button className="send-button" type="submit" aria-label={t.start}>➜</button></form>
+        <div className="demo-area"><p className="section-kicker">{x.sample}</p><div className="demo-row">{DEMOS.map((demo) => <button key={demo.id} className="demo-chip" onClick={() => beginDemo(demo)}><span>{demo.id === 'pension' ? '📝' : demo.id === 'birthday' ? '🎂' : '⚡'}</span>{demo.id === 'pension' ? 'Pension letter' : demo.id === 'birthday' ? 'Birthday message' : 'Bill complaint'}</button>)}</div></div>
       </section>
       <section className="saved-section"><div className="section-heading"><h2>{t.letters}</h2><span>{sorted.length}</span></div>{sorted.length ? <div className="saved-list">{sorted.map((session) => <article className="saved-card" key={session.id}><button className="saved-open" onClick={() => openSession(session)}><span className="saved-icon">{session.type === 'whatsapp' ? '💬' : '📄'}</span><span><strong>{session.recipient || 'New request'}</strong><small>{labelType(session.type, language)} · {new Date(session.updatedAt).toLocaleDateString()}</small></span></button><button className="icon-button" onClick={() => deleteSession(session.id)} aria-label={t.delete}>⌫</button></article>)}</div> : <div className="empty-saved"><span>✉</span><p>{x.savedEmpty}</p></div>}<button className="text-button delete-all" onClick={deleteAll}>{x.deleteAll}</button></section>
     </> : <section className="flow-panel">
       <button className="back-link" onClick={() => setActive(null)}>← {t.back}</button>
       <div className="progress-track"><span style={{ width: active.stage === 'confirm' ? '25%' : active.stage === 'questions' ? '48%' : active.stage === 'draft' ? '76%' : '100%' }} /></div>
       {active.expired && <div className="notice">This request was unopened for 30 days. Private details were removed. Please provide them again.</div>}
-      {active.stage === 'confirm' && <div className="flow-card"><span className="step-icon">✍️</span><p className="eyebrow">{x.formatStep}</p><h1>{labelType(active.type, language)}</h1><p className="flow-copy">{active.type_reason || `For ${active.recipient}, a formal letter is a good fit.`}</p><div className="request-quote">“{active.request}”</div><p className="prompt-line">{t.confirm}</p><div className="button-row"><button className="primary-button" onClick={() => acceptType(active.type)}>✓ {x.yes}</button><button className="secondary-button" onClick={() => updateSession({ ...active, type: 'whatsapp', stage: 'questions' })}>{x.changeWhatsApp}</button></div></div>}
+      {aiBusy && <div className="ai-progress" role="status">{language === 'hi' ? 'धैर्य रखें, मैं सोच रही हूँ…' : language === 'te' ? 'ఒక్క క్షణం, ఆలోచిస్తున్నాను…' : language === 'ta' ? 'ஒரு நிமிடம், யோசிக்கிறேன்…' : 'One moment, I am thinking…'}</div>}
+      {active.stage === 'confirm' && <div className="flow-card"><span className="step-icon">✍️</span><p className="eyebrow">{x.formatStep}</p><h1>{labelType(active.type, language)}</h1><p className="flow-copy">{active.type_reason || `For ${active.recipient}, a formal letter is a good fit.`}</p><div className="request-quote">“{active.request}”</div><p className="prompt-line">{t.confirm}</p><div className="button-row"><button className="primary-button" onClick={() => acceptType(active.type)} disabled={aiBusy}>✓ {x.yes}</button><button className="secondary-button" onClick={() => changeType('whatsapp')} disabled={aiBusy}>{x.changeWhatsApp}</button></div><div className="format-options">{['letter', 'email', 'whatsapp', 'form'].map((type) => <button key={type} onClick={() => changeType(type)} disabled={aiBusy}>{labelType(type, language)}</button>)}</div></div>}
       {active.stage === 'questions' && <div className="flow-card"><span className="step-icon">❓</span><p className="eyebrow">{x.detailsStep}</p><div className="progress-label">{x.oneQuestion}</div><h1>{active.question || `What is your ${Object.keys(active.fields || {})[0] || 'name'}?`}</h1><p className="flow-copy">{x.numberHint}</p><button className={`mic-button small ${speech.listening ? 'listening' : ''}`} onClick={() => speech.listening ? speech.stop() : speech.start()}>{speech.listening ? t.listen : t.tap}</button><div className="request-form answer-form"><input value={fieldInput || typed} onChange={(event) => { setFieldInput(event.target.value); setTyped(event.target.value); }} placeholder="Tap to type your answer"/><button className="send-button" onClick={() => saveAnswer(fieldInput || typed)}>➜</button></div><button className="text-button" onClick={() => updateSession({ ...active, stage: 'draft' })}>{x.fillLater}</button></div>}
       {active.stage === 'draft' && <div className="flow-card draft-card"><span className="step-icon">📄</span><p className="eyebrow">{x.draftStep}</p><div className="draft-type">{labelType(active.type, language)}</div><textarea className="draft-editor" value={active.draft} onChange={(event) => updateSession({ ...active, draft: event.target.value })} aria-label="Draft text"/><p className="flow-copy">{t.change}</p>{aiMode === 'groq' && <button className="text-button" onClick={askGroq}>{x.improve}</button>}{aiError && <p className="error-note">{aiError}</p>}<div className="button-row"><button className="primary-button" onClick={() => updateSession({ ...active, stage: 'finish' })}>{t.next} →</button><button className="secondary-button" onClick={copyDraft}>{t.copy}</button></div></div>}
       {active.stage === 'finish' && <div className="flow-card"><span className="step-icon">🌼</span><p className="eyebrow">{x.readyStep}</p><h1>{x.ready}</h1><p className="flow-copy">{active.type === 'letter' ? x.letterHelp : active.type === 'email' ? x.emailHelp : active.type === 'whatsapp' ? x.whatsappHelp : x.formHelp}</p><pre className="finish-preview">{active.draft}</pre><div className="button-row vertical"><button className="primary-button" onClick={() => active.type === 'whatsapp' ? window.open(`https://wa.me/?text=${encodeURIComponent(active.draft)}`, '_blank', 'noopener,noreferrer') : active.type === 'email' ? window.location.href = `mailto:?subject=${encodeURIComponent(active.recipient || 'A request')}&body=${encodeURIComponent(active.draft)}` : window.print()}>{active.type === 'whatsapp' ? t.whatsapp : active.type === 'email' ? t.email : t.print}</button><button className="secondary-button" onClick={copyDraft}>{t.copy}</button></div><button className="text-button" onClick={() => { setActive(null); setTyped(''); }}>{t.done} · {x.toHome}</button></div>}

@@ -18,3 +18,27 @@
   color: #a94f3e;
   margin-top: 10px;
 }
+
+.format-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.format-options button {
+  border: 1px solid #e7dcc6;
+  border-radius: 99px;
+  background: #fffaf0;
+  color: #665d50;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+
+.ai-progress {
+  text-align: center;
+  padding: 10px;
+  color: #6f8158;
+  font-weight: 700;
+}

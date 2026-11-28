@@ -21,7 +21,7 @@ npm run dev
 
 ## Optional AI
 
-The demo flows work without an AI provider. To enable optional Groq draft improvement, copy `.env.example` to `.env`, add a Groq API key, then restart. The key stays on the server. The browser redacts Aadhaar-like, PAN-like, and long numeric values before a request is sent; do not enter OTPs, PINs, CVVs, or passwords. This is a hackathon prototype, not a complete security or privacy product.
+The demo flows work without an AI provider. To enable the interactive Groq assistant, copy `.env.example` to `.env`, add a Groq API key, then restart the app. With the key configured, Groq classifies requests, asks follow-up questions, and drafts the response. Without a key, the app uses its language-aware local sample and rule-based flows. The key stays on the server. The browser masks number-like answers and known identity-number patterns before a request is sent; do not enter OTPs, PINs, CVVs, or passwords. This is a hackathon prototype, not a complete security or privacy product.
 
 The configured default model is `openai/gpt-oss-20b`; change `GROQ_MODEL` to another model available to your Groq account. Model availability and pricing can change.
 

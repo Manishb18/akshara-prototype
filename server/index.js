@@ -8,6 +8,7 @@ const provider = process.env.AI_PROVIDER || '';
 const apiKey = provider === 'groq' ? process.env.GROQ_API_KEY : '';
 const model = process.env.GROQ_MODEL || 'openai/gpt-oss-20b';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const requestWindows = new Map();
 
 app.use(express.json({ limit: '32kb' }));
 app.get('/api/status', (_req, res) => res.json({ provider: apiKey ? provider : 'demo' }));
@@ -15,8 +16,15 @@ app.get('/api/status', (_req, res) => res.json({ provider: apiKey ? provider : '
 app.post('/api/assistant', async (req, res) => {
   if (!apiKey) return res.status(503).json({ error: 'AI key not set. Demo mode is ready.' });
   if (provider !== 'groq') return res.status(400).json({ error: 'Unsupported AI provider.' });
-  const { language, request, state } = req.body || {};
-  if (typeof request !== 'string' || request.length > 3000) {
+  const now = Date.now();
+  const window = requestWindows.get(req.ip) || { start: now, count: 0 };
+  if (now - window.start > 60_000) { window.start = now; window.count = 0; }
+  if (window.count >= 20) return res.status(429).json({ error: 'Too many AI requests. Please wait a minute and try again.' });
+  window.count += 1; requestWindows.set(req.ip, window);
+
+  const { language, request, message, state } = req.body || {};
+  const userMessage = typeof message === 'string' ? message : request;
+  if (typeof userMessage !== 'string' || userMessage.length > 3000) {
     return res.status(400).json({ error: 'Please keep the request under 3000 characters.' });
   }
   try {
@@ -27,8 +35,8 @@ app.post('/api/assistant', async (req, res) => {
         model,
         response_format: { type: 'json_object' },
         messages: [
-          { role: 'system', content: 'Return only JSON with keys intent, output_type, type_reason, recipient, fields, sensitive, missing, next_question, draft. Never invent facts. Ask for missing information. output_type must be letter, email, whatsapp, or form. Use the user language: ' + String(language || 'hi') + '. Any {{TOKEN}} is private data; preserve it exactly, never infer its value. State: ' + JSON.stringify(state || {}) },
-          { role: 'user', content: request }
+          { role: 'system', content: `You are Akshara, a patient writing assistant for older adults in India. The user's chosen interface and spoken language is ${String(language || 'en')}. Reply to them in that language, even when their message is mixed-language. Create letters, emails, WhatsApp messages, or form answers from their actual request. Formal letters, emails, and form answers should be drafted in clear English; WhatsApp messages should use the chosen language. Return one JSON object only with keys intent, output_type, type_reason, recipient, fields, sensitive, missing, next_question, draft. output_type must be letter, email, whatsapp, or form. Never invent names, addresses, dates, account details, promises, or facts. Ask only one short, necessary follow-up question per turn. If the format is unclear, ask which format they prefer. If there is not enough information, keep draft empty and ask a question. Preserve every {{TOKEN}} exactly in fields and draft; tokens represent private values available only on the user's device. State from previous turns: ${JSON.stringify(state || {})}` },
+          { role: 'user', content: userMessage }
         ],
         temperature: 0.2,
         max_tokens: 900
