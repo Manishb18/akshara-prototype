@@ -8,7 +8,7 @@ const COPY = {
   hi: { name: 'हिन्दी', hello: 'नमस्ते। बताइए, आज क्या लिखना है?', title: 'आपकी बात, आपके शब्दों में', subtitle: 'बोलिए, मैं लिखने में मदद करूँगी।', tap: 'बोलने के लिए छुएँ', letters: 'मेरे पत्र', start: 'शुरू करें', back: 'पीछे', next: 'आगे', done: 'हो गया', listen: 'सुन रही हूँ…', stop: 'बोलना पूरा हुआ', confirm: 'क्या यह सही है?', change: 'कुछ बदलना है?', copy: 'कॉपी करें', print: 'प्रिंट / PDF सेव करें', whatsapp: 'WhatsApp पर भेजें', email: 'ईमेल खोलें', save: 'सेव करें', delete: 'मिटाएँ', cancel: 'रद्द करें', choose: 'अपनी भाषा चुनें', micHelp: 'या नीचे लिखें', keyOff: 'AI key नहीं है · डेमो मोड', low: 'मैं ठीक से समझ नहीं पाई। फिर से बोलें या लिखें।', lang: 'भाषा' },
   te: { name: 'తెలుగు', hello: 'నమస్తే. ఈ రోజు మీరు ఏమి రాయాలనుకుంటున్నారు?', title: 'మీ మాటలు, మీ భాషలో', subtitle: 'చెప్పండి, రాయడంలో నేను సహాయం చేస్తాను.', tap: 'మాట్లాడటానికి తాకండి', letters: 'నా లేఖలు', start: 'ప్రారంభించండి', back: 'వెనక్కి', next: 'తర్వాత', done: 'పూర్తయింది', listen: 'వింటున్నాను…', stop: 'మాట్లాడటం పూర్తయింది', confirm: 'ఇది సరైనదేనా?', change: 'ఏమైనా మార్చాలా?', copy: 'కాపీ చేయండి', print: 'ప్రింట్ / PDF సేవ్', whatsapp: 'WhatsAppలో పంపండి', email: 'ఈమెయిల్ తెరవండి', save: 'సేవ్ చేయండి', delete: 'తొలగించండి', cancel: 'రద్దు', choose: 'మీ భాషను ఎంచుకోండి', micHelp: 'లేదా క్రింద టైప్ చేయండి', keyOff: 'AI key లేదు · డెమో మోడ్', low: 'నాకు సరిగ్గా అర్థం కాలేదు. మళ్లీ చెప్పండి లేదా టైప్ చేయండి.', lang: 'భాష' },
   ta: { name: 'தமிழ்', hello: 'வணக்கம். இன்று என்ன எழுத வேண்டும்?', title: 'உங்கள் சொற்கள், உங்கள் மொழியில்', subtitle: 'சொல்லுங்கள், எழுத நான் உதவுகிறேன்.', tap: 'பேசத் தொடத் தட்டுங்கள்', letters: 'என் கடிதங்கள்', start: 'தொடங்குங்கள்', back: 'பின்னால்', next: 'அடுத்து', done: 'முடிந்தது', listen: 'கேட்கிறேன்…', stop: 'பேசி முடித்தது', confirm: 'இது சரியா?', change: 'ஏதாவது மாற்ற வேண்டுமா?', copy: 'நகலெடு', print: 'அச்சிடு / PDF சேமி', whatsapp: 'WhatsApp-ல் அனுப்பு', email: 'மின்னஞ்சலைத் திற', save: 'சேமி', delete: 'நீக்கு', cancel: 'ரத்து', choose: 'உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்', micHelp: 'அல்லது கீழே தட்டச்சு செய்யவும்', keyOff: 'AI key இல்லை · டெமோ முறை', low: 'சரியாகப் புரியவில்லை. மீண்டும் சொல்லுங்கள் அல்லது தட்டச்சு செய்யுங்கள்.', lang: 'மொழி' },
-  en: { name: 'English', hello: 'Hello. What would you like to write today?', title: 'Your words, in your language', subtitle: 'Tell me what you need. I will help you write it.', tap: 'Tap to speak', letters: 'My letters', start: 'Get started', back: 'Back', next: 'Next', done: 'Done', listen: 'Listening…', stop: 'I am done speaking', confirm: 'Is this correct?', change: 'Would you like to change anything?', copy: 'Copy', print: 'Print / Save PDF', whatsapp: 'Send on WhatsApp', email: 'Open email', save: 'Save', delete: 'Delete', cancel: 'Cancel', choose: 'Choose your language', micHelp: 'Or type below', keyOff: 'AI key not set · Demo mode', low: 'I did not catch that. Please say it again or type it.', lang: 'Language' }
+  en: { name: 'English', hello: 'Hello. What would you like to write today?', title: 'What would you like to write?', subtitle: 'Say it or type it. I will help put it into writing.', tap: 'Tap to speak', letters: 'My letters', start: 'Send request', back: 'Back', next: 'Next', done: 'Done', listen: 'Listening…', stop: 'I am done speaking', confirm: 'Is this correct?', change: 'Would you like to change anything?', copy: 'Copy', print: 'Print / Save PDF', whatsapp: 'Send on WhatsApp', email: 'Open email', save: 'Save', delete: 'Delete', cancel: 'Cancel', choose: 'Choose your language', micHelp: 'Or type below', keyOff: 'AI key not set · Demo mode', low: 'I did not catch that. Please say it again or type it.', lang: 'Language' }
 };
 
 const DEMOS = [
@@ -18,12 +18,6 @@ const DEMOS = [
 ];
 
 const locale = { hi: 'hi-IN', te: 'te-IN', ta: 'ta-IN', en: 'en-IN' };
-const VOICE_STATUS = {
-  en: 'A matching English speech voice is not available on this device. Text input and the on-screen prompts still work.',
-  hi: 'इस डिवाइस पर हिन्दी की आवाज़ उपलब्ध नहीं है। आप लिखकर और स्क्रीन पर दिए निर्देशों से जारी रख सकते हैं।',
-  te: 'ఈ పరికరంలో తెలుగు వాయిస్ అందుబాటులో లేదు. మీరు టైప్ చేసి, తెరపై సూచనలతో కొనసాగవచ్చు.',
-  ta: 'இந்தச் சாதனத்தில் தமிழ் குரல் இல்லை. தட்டச்சு செய்து, திரையில் உள்ள வழிமுறைகளைப் பயன்படுத்தலாம்.'
-};
 const VOICE_COPY = {
   en: { fallback: 'Take your time. Tap “I’m finished” when done; I will also stop after 8 seconds of silence.', waiting: 'Listening for your words…', heard: 'I heard:', error: 'Microphone access was blocked or interrupted. Check browser permission and try again.', finishing: 'Finishing your recording…', talkMore: 'Talk more' },
   hi: { fallback: 'आराम से बोलें। पूरा होने पर “बोलना पूरा हुआ” दबाएँ; 8 सेकंड चुप रहने पर मैं अपने आप रुक जाऊँगी।', waiting: 'आपकी बात सुन रही हूँ…', heard: 'मैंने सुना:', error: 'माइक्रोफ़ोन नहीं चल सका। ब्राउज़र की अनुमति जाँचें और फिर कोशिश करें।', finishing: 'आपकी रिकॉर्डिंग पूरी की जा रही है…', talkMore: 'और बोलें' },
@@ -32,7 +26,7 @@ const VOICE_COPY = {
 };
 const requestPlaceholder = { hi: 'उदाहरण: मेरी पेंशन दो महीने से नहीं आई है', te: 'ఉదాహరణ: రెండు నెలలుగా నా పెన్షన్ రాలేదు', ta: 'எடுத்துக்காட்டு: இரண்டு மாதங்களாக என் ஓய்வூதியம் வரவில்லை', en: 'For example: My pension has not arrived for two months' };
 const EXTRA = {
-  en: { sample: 'Try a sample', yes: 'Yes, continue', changeWhatsApp: 'Change to WhatsApp', formatStep: 'STEP 1 · FORMAT', detailsStep: 'STEP 2 · DETAILS', draftStep: 'STEP 3 · REVIEW YOUR DRAFT', readyStep: 'STEP 4 · READY', oneQuestion: 'One question at a time', numberHint: 'Speak or type your answer. I will ask one detail at a time.', fillLater: 'Fill this in later', improve: 'Improve with AI', ready: 'Your draft is ready', letterHelp: 'Print this letter, sign it, and take it to the office.', emailHelp: 'Open the email draft and add the recipient address if needed.', whatsappHelp: 'Choose the person you want to message in WhatsApp.', formHelp: 'Print your answers and check them before submitting.', deleteRequest: 'Delete request', deleteAll: 'Delete everything', savedEmpty: 'Your saved letters and messages will appear here.', voiceUnavailable: 'Voice input is not available in this browser. Typing works below.', toHome: 'Back home' },
+  en: { sample: 'Try a sample', yes: 'Yes, continue', changeWhatsApp: 'Change to WhatsApp', formatStep: 'STEP 1 · FORMAT', detailsStep: 'STEP 2 · DETAILS', draftStep: 'STEP 3 · REVIEW YOUR DRAFT', readyStep: 'STEP 4 · READY', oneQuestion: 'One question at a time', numberHint: 'Speak or type your answer. I will ask one detail at a time.', fillLater: 'Fill this in later', improve: 'Improve with AI', ready: 'Your draft is ready', letterHelp: 'Print this letter, sign it, and take it to the office.', emailHelp: 'Open the email draft and add the recipient address if needed.', whatsappHelp: 'Choose the person you want to message in WhatsApp.', formHelp: 'Print your answers and check them before submitting.', deleteRequest: 'Delete request', deleteAll: 'Delete all letters', savedEmpty: 'Your saved letters and messages will appear here.', voiceUnavailable: 'Voice input is not available in this browser. Typing works below.', toHome: 'Back home' },
   hi: { sample: 'उदाहरण आज़माएँ', yes: 'हाँ, आगे बढ़ें', changeWhatsApp: 'WhatsApp संदेश चुनें', formatStep: 'चरण 1 · प्रारूप', detailsStep: 'चरण 2 · जानकारी', draftStep: 'चरण 3 · मसौदा देखें', readyStep: 'चरण 4 · तैयार', oneQuestion: 'एक बार में एक सवाल', numberHint: 'बोलकर या लिखकर जवाब दें। मैं एक बार में एक जानकारी पूछूँगी।', fillLater: 'यह जानकारी बाद में भरें', improve: 'AI से सुधारें', ready: 'आपका मसौदा तैयार है', letterHelp: 'पत्र प्रिंट करें, हस्ताक्षर करें और दफ़्तर में दें।', emailHelp: 'ईमेल मसौदा खोलें और ज़रूरत हो तो प्राप्तकर्ता का पता जोड़ें।', whatsappHelp: 'WhatsApp में संदेश पाने वाला व्यक्ति चुनें।', formHelp: 'जवाब प्रिंट करें और जमा करने से पहले जाँचें।', deleteRequest: 'यह अनुरोध मिटाएँ', deleteAll: 'सब कुछ मिटाएँ', savedEmpty: 'आपके सेव किए हुए पत्र और संदेश यहाँ दिखेंगे।', voiceUnavailable: 'इस ब्राउज़र में आवाज़ उपलब्ध नहीं है। नीचे लिख सकते हैं।', toHome: 'मुख्य पृष्ठ' },
   te: { sample: 'నమూనా ప్రయత్నించండి', yes: 'అవును, కొనసాగించండి', changeWhatsApp: 'WhatsApp సందేశంగా మార్చండి', formatStep: 'దశ 1 · రూపం', detailsStep: 'దశ 2 · వివరాలు', draftStep: 'దశ 3 · ముసాయిదా చూడండి', readyStep: 'దశ 4 · సిద్ధం', oneQuestion: 'ఒక్కసారి ఒక ప్రశ్న', numberHint: 'మాట్లాడి లేదా టైప్ చేసి సమాధానం ఇవ్వండి. ఒక్కోసారి ఒక్క వివరమే అడుగుతాను.', fillLater: 'దీన్ని తర్వాత నింపండి', improve: 'AIతో మెరుగుపరచండి', ready: 'మీ ముసాయిదా సిద్ధంగా ఉంది', letterHelp: 'లేఖను ప్రింట్ చేసి, సంతకం చేసి కార్యాలయానికి తీసుకెళ్లండి.', emailHelp: 'ఈమెయిల్ ముసాయిదాను తెరిచి, అవసరమైతే గ్రహీత చిరునామా జోడించండి.', whatsappHelp: 'WhatsAppలో సందేశం పంపాల్సిన వ్యక్తిని ఎంచుకోండి.', formHelp: 'జవాబులను ప్రింట్ చేసి సమర్పించే ముందు తనిఖీ చేయండి.', deleteRequest: 'ఈ అభ్యర్థనను తొలగించండి', deleteAll: 'అన్నీ తొలగించండి', savedEmpty: 'మీ సేవ్ చేసిన లేఖలు, సందేశాలు ఇక్కడ కనిపిస్తాయి.', voiceUnavailable: 'ఈ బ్రౌజర్‌లో వాయిస్ అందుబాటులో లేదు. కింద టైప్ చేయవచ్చు.', toHome: 'హోమ్‌కు తిరిగి' },
   ta: { sample: 'மாதிரியை முயற்சிக்கவும்', yes: 'ஆம், தொடரவும்', changeWhatsApp: 'WhatsApp செய்தியாக மாற்றவும்', formatStep: 'படி 1 · வடிவம்', detailsStep: 'படி 2 · விவரங்கள்', draftStep: 'படி 3 · வரைவைப் பார்க்கவும்', readyStep: 'படி 4 · தயார்', oneQuestion: 'ஒரு நேரத்தில் ஒரு கேள்வி', numberHint: 'பேசவோ தட்டச்சு செய்யவோலாம். ஒரே நேரத்தில் ஒரு விவரத்தை மட்டும் கேட்பேன்.', fillLater: 'இதைப் பின்னர் நிரப்பவும்', improve: 'AI மூலம் மேம்படுத்து', ready: 'உங்கள் வரைவு தயார்', letterHelp: 'கடிதத்தை அச்சிட்டு, கையொப்பமிட்டு அலுவலகத்தில் கொடுக்கவும்.', emailHelp: 'மின்னஞ்சல் வரைவைத் திறந்து, தேவைப்பட்டால் பெறுநர் முகவரியைச் சேர்க்கவும்.', whatsappHelp: 'WhatsApp-ல் செய்தி அனுப்ப வேண்டிய நபரைத் தேர்ந்தெடுக்கவும்.', formHelp: 'பதில்களை அச்சிட்டு சமர்ப்பிக்கும் முன் சரிபார்க்கவும்.', deleteRequest: 'இந்த கோரிக்கையை நீக்கு', deleteAll: 'அனைத்தையும் நீக்கு', savedEmpty: 'சேமித்த கடிதங்களும் செய்திகளும் இங்கே தோன்றும்.', voiceUnavailable: 'இந்த உலாவியில் குரல் வசதி இல்லை. கீழே தட்டச்சு செய்யலாம்.', toHome: 'முகப்புக்குத் திரும்பு' }
@@ -81,7 +75,7 @@ const DEMO_PLACEHOLDERS = {
   ta: { pension: 'எடுத்துக்காட்டு: இரண்டு மாதங்களாக எனக்கு ஓய்வூதியம் வரவில்லை', whatsapp: 'எடுத்துக்காட்டு: அனிதா, இனிய பிறந்தநாள் வாழ்த்துகள்', email: 'எடுத்துக்காட்டு: என் மின்சாரக் கட்டணம் மிகவும் அதிகமாக வந்துள்ளது' }
 };
 const FLOW_TEXT = {
-  en: { aiReady: 'AI assistant ready · private details stay on this device', demoMode: 'Demo mode · try a sample request', demoUnavailable: 'AI is not configured. Try a sample request; your text is still here.', retry: 'Retry', answerPlaceholder: 'Type your answer', confirmField: 'Please check this detail', confirmValue: (field, value) => `${field}: ${value}`, confirmQuestion: 'Is this correct?', yes: 'Yes, correct', no: 'No, change it', skip: 'Fill this in later', copied: 'Copied', copyFailed: 'Select and copy the draft text', storageError: 'Private storage could not be opened on this browser.', savedError: 'Could not save this request securely.', deleteOne: 'Delete this saved request permanently?', deleteAll: 'Delete all saved requests permanently?', deletedAll: 'All saved requests were deleted.', footer: 'Made with care for everyone who has something to say.', answerSecret: 'Never share an OTP, PIN, CVV, or password. That detail was discarded.', aiFailure: 'I could not reach the writing assistant. Your request is safe. Please try again.', aiInvalid: 'The assistant sent an unclear response. Your request is safe. Please try again.', waiting: 'One moment, I am thinking…' },
+  en: { aiReady: 'Writing assistant ready', demoMode: 'Choose a sample to see how it works', demoUnavailable: 'Writing help is unavailable right now. Your text is still here. Try again or choose a sample.', retry: 'Retry', answerPlaceholder: 'Type your answer', confirmField: 'Please check this detail', confirmValue: (field, value) => `${field}: ${value}`, confirmQuestion: 'Is this correct?', yes: 'Yes, correct', no: 'No, change it', skip: 'Fill this in later', copied: 'Copied', copyFailed: 'Select and copy the draft text', storageError: 'Private storage could not be opened on this browser.', savedError: 'Could not save this request securely.', deleteOne: 'Delete this saved request permanently?', deleteAll: 'Delete all saved requests permanently?', deletedAll: 'All saved requests were deleted.', footer: 'Your words, ready when you are.', answerSecret: 'Never share an OTP, PIN, CVV, or password. That detail was discarded.', aiFailure: 'The writing assistant did not respond. Your request is still here. Try again.', aiInvalid: 'The reply was unclear. Your request is still here. Please try again.', waiting: 'Preparing the next step...' },
   hi: { aiReady: 'AI सहायक तैयार है · निजी जानकारी इसी डिवाइस पर रहती है', demoMode: 'डेमो मोड · कोई उदाहरण आज़माएँ', demoUnavailable: 'AI उपलब्ध नहीं है। कोई उदाहरण आज़माएँ; आपका लिखा हुआ यहीं है।', retry: 'फिर से कोशिश करें', answerPlaceholder: 'अपना जवाब लिखें', confirmField: 'कृपया इस जानकारी को जाँचें', confirmValue: (field, value) => `${field}: ${value}`, confirmQuestion: 'क्या यह सही है?', yes: 'हाँ, सही है', no: 'नहीं, बदलें', skip: 'यह जानकारी बाद में भरें', copied: 'कॉपी हो गया', copyFailed: 'मसौदे का पाठ चुनकर कॉपी करें', storageError: 'इस ब्राउज़र में निजी स्टोरेज नहीं खुल सका।', savedError: 'यह अनुरोध सुरक्षित रूप से सेव नहीं हो सका।', deleteOne: 'क्या यह सेव किया हुआ अनुरोध हमेशा के लिए मिटाएँ?', deleteAll: 'क्या सभी सेव किए अनुरोध हमेशा के लिए मिटाएँ?', deletedAll: 'सभी सेव किए अनुरोध मिटा दिए गए।', footer: 'हर व्यक्ति की बात को जगह देने के लिए बनाया गया।', answerSecret: 'OTP, PIN, CVV या पासवर्ड साझा न करें। वह जानकारी हटा दी गई है।', aiFailure: 'लेखन सहायक से संपर्क नहीं हो सका। आपका अनुरोध सुरक्षित है। फिर से कोशिश करें।', aiInvalid: 'सहायक का जवाब स्पष्ट नहीं था। आपका अनुरोध सुरक्षित है। फिर से कोशिश करें।', waiting: 'एक क्षण, मैं सोच रही हूँ…' },
   te: { aiReady: 'AI సహాయకుడు సిద్ధంగా ఉన్నాడు · వ్యక్తిగత వివరాలు ఈ పరికరంలోనే ఉంటాయి', demoMode: 'డెమో మోడ్ · ఒక నమూనా అభ్యర్థన ప్రయత్నించండి', demoUnavailable: 'AI అమర్చలేదు. ఒక నమూనా ప్రయత్నించండి; మీరు టైప్ చేసినది ఇక్కడే ఉంది.', retry: 'మళ్లీ ప్రయత్నించండి', answerPlaceholder: 'మీ సమాధానాన్ని టైప్ చేయండి', confirmField: 'దయచేసి ఈ వివరాన్ని తనిఖీ చేయండి', confirmValue: (field, value) => `${field}: ${value}`, confirmQuestion: 'ఇది సరైనదేనా?', yes: 'అవును, సరైనది', no: 'కాదు, మార్చాలి', skip: 'దీన్ని తర్వాత నింపండి', copied: 'కాపీ అయింది', copyFailed: 'ముసాయిదా పాఠ్యాన్ని ఎంచుకుని కాపీ చేయండి', storageError: 'ఈ బ్రౌజర్‌లో వ్యక్తిగత నిల్వను తెరవలేకపోయాం.', savedError: 'ఈ అభ్యర్థనను సురక్షితంగా సేవ్ చేయలేకపోయాం.', deleteOne: 'ఈ సేవ్ చేసిన అభ్యర్థనను శాశ్వతంగా తొలగించాలా?', deleteAll: 'సేవ్ చేసిన అన్ని అభ్యర్థనలను శాశ్వతంగా తొలగించాలా?', deletedAll: 'సేవ్ చేసిన అన్ని అభ్యర్థనలు తొలగించబడ్డాయి.', footer: 'ప్రతి ఒక్కరి మాటకు విలువనిచ్చేలా రూపొందించబడింది.', answerSecret: 'OTP, PIN, CVV లేదా పాస్‌వర్డ్‌ను పంచుకోవద్దు. ఆ వివరాన్ని తొలగించాం.', aiFailure: 'రచనా సహాయకుడిని చేరుకోలేకపోయాం. మీ అభ్యర్థన భద్రంగా ఉంది. మళ్లీ ప్రయత్నించండి.', aiInvalid: 'సహాయకుడి సమాధానం స్పష్టంగా లేదు. మీ అభ్యర్థన భద్రంగా ఉంది. మళ్లీ ప్రయత్నించండి.', waiting: 'ఒక్క క్షణం, ఆలోచిస్తున్నాను…' },
   ta: { aiReady: 'AI உதவியாளர் தயார் · தனிப்பட்ட விவரங்கள் இந்தச் சாதனத்தில் மட்டுமே இருக்கும்', demoMode: 'டெமோ முறை · மாதிரி கோரிக்கையை முயற்சிக்கவும்', demoUnavailable: 'AI அமைக்கப்படவில்லை. மாதிரி கோரிக்கையை முயற்சிக்கவும்; உங்கள் உரை இங்கே உள்ளது.', retry: 'மீண்டும் முயற்சிக்கவும்', answerPlaceholder: 'உங்கள் பதிலைத் தட்டச்சு செய்யவும்', confirmField: 'இந்த விவரத்தைச் சரிபார்க்கவும்', confirmValue: (field, value) => `${field}: ${value}`, confirmQuestion: 'இது சரியா?', yes: 'ஆம், சரி', no: 'இல்லை, மாற்றவும்', skip: 'இதைப் பின்னர் நிரப்பவும்', copied: 'நகலெடுக்கப்பட்டது', copyFailed: 'வரைவைத் தேர்ந்தெடுத்து நகலெடுக்கவும்', storageError: 'இந்த உலாவியில் தனிப்பட்ட சேமிப்பிடத்தைத் திறக்க முடியவில்லை.', savedError: 'இந்தக் கோரிக்கையைப் பாதுகாப்பாகச் சேமிக்க முடியவில்லை.', deleteOne: 'சேமித்த இந்தக் கோரிக்கையை நிரந்தரமாக நீக்கவா?', deleteAll: 'சேமித்த எல்லா கோரிக்கைகளையும் நிரந்தரமாக நீக்கவா?', deletedAll: 'சேமித்த எல்லா கோரிக்கைகளும் நீக்கப்பட்டன.', footer: 'ஒவ்வொருவரின் குரலுக்கும் உதவியாக உருவாக்கப்பட்டது.', answerSecret: 'OTP, PIN, CVV அல்லது கடவுச்சொல்லைப் பகிர வேண்டாம். அந்த விவரம் நீக்கப்பட்டது.', aiFailure: 'எழுத்து உதவியாளரைத் தொடர்புகொள்ள முடியவில்லை. உங்கள் கோரிக்கை பாதுகாப்பாக உள்ளது. மீண்டும் முயற்சிக்கவும்.', aiInvalid: 'உதவியாளரின் பதில் தெளிவாக இல்லை. உங்கள் கோரிக்கை பாதுகாப்பாக உள்ளது. மீண்டும் முயற்சிக்கவும்.', waiting: 'ஒரு நிமிடம், யோசிக்கிறேன்…' }
@@ -103,6 +97,12 @@ const SESSION_TEXT = {
   hi: { expired: 'यह अनुरोध 30 दिनों तक नहीं खोला गया। निजी जानकारी हटा दी गई है। कृपया उसे फिर से दें।', formatConfirm: { letter: 'आप एक औपचारिक पत्र लिखना चाहते हैं, सही है?', email: 'आप एक ईमेल लिखना चाहते हैं, सही है?', whatsapp: 'आप WhatsApp संदेश लिखना चाहते हैं, सही है?' }, fieldPrompt: 'कृपया यह जानकारी दें:', draftLabel: 'मसौदे का पाठ' },
   te: { expired: 'ఈ అభ్యర్థనను 30 రోజులుగా తెరవలేదు. వ్యక్తిగత వివరాలు తొలగించబడ్డాయి. దయచేసి వాటిని మళ్లీ ఇవ్వండి.', formatConfirm: { letter: 'మీరు అధికారిక లేఖ రాయాలనుకుంటున్నారు, అవునా?', email: 'మీరు ఈమెయిల్ రాయాలనుకుంటున్నారు, అవునా?', whatsapp: 'మీరు WhatsApp సందేశం రాయాలనుకుంటున్నారు, అవునా?' }, fieldPrompt: 'దయచేసి ఈ వివరాన్ని చెప్పండి:', draftLabel: 'ముసాయిదా పాఠ్యం' },
   ta: { expired: 'இந்தக் கோரிக்கை 30 நாட்களாகத் திறக்கப்படவில்லை. தனிப்பட்ட விவரங்கள் நீக்கப்பட்டன. அவற்றை மீண்டும் வழங்கவும்.', formatConfirm: { letter: 'நீங்கள் ஒரு முறையான கடிதம் எழுத விரும்புகிறீர்கள், சரிதானே?', email: 'நீங்கள் ஒரு மின்னஞ்சல் எழுத விரும்புகிறீர்கள், சரிதானே?', whatsapp: 'நீங்கள் WhatsApp செய்தி எழுத விரும்புகிறீர்கள், சரிதானே?' }, fieldPrompt: 'இந்த விவரத்தைத் தெரிவிக்கவும்:', draftLabel: 'வரைவு உரை' }
+};
+const ACTION_STATUS = {
+  en: { start: 'Preparing your next step…', answer: 'Using your answer…', revise: 'Updating your draft…', retry: 'Trying again…', continue: 'Preparing the next step…', loading: 'Loading your saved requests…', checking: 'Checking writing options…', save: 'Saving on this device…', saved: 'Saved on this device', saveError: 'Could not save on this device', copying: 'Copying…', deleting: 'Deleting…' },
+  hi: { start: 'अगला कदम तैयार हो रहा है…', answer: 'आपका जवाब जोड़ा जा रहा है…', revise: 'मसौदा बदला जा रहा है…', retry: 'फिर से कोशिश हो रही है…', continue: 'अगला कदम तैयार हो रहा है…', loading: 'सेव किए अनुरोध खुल रहे हैं…', checking: 'लिखने के विकल्प देखे जा रहे हैं…', save: 'इस डिवाइस पर सेव हो रहा है…', saved: 'इस डिवाइस पर सेव है', saveError: 'इस डिवाइस पर सेव नहीं हो पाया', copying: 'कॉपी हो रहा है…', deleting: 'मिटाया जा रहा है…' },
+  te: { start: 'తర్వాతి దశ సిద్ధమవుతోంది…', answer: 'మీ సమాధానం జోడిస్తోంది…', revise: 'ముసాయిదాను మారుస్తోంది…', retry: 'మళ్లీ ప్రయత్నిస్తోంది…', continue: 'తర్వాతి దశ సిద్ధమవుతోంది…', loading: 'సేవ్ చేసిన అభ్యర్థనలు తెరుస్తోంది…', checking: 'రచనా ఎంపికలను చూస్తోంది…', save: 'ఈ పరికరంలో సేవ్ అవుతోంది…', saved: 'ఈ పరికరంలో సేవ్ అయింది', saveError: 'ఈ పరికరంలో సేవ్ కాలేదు', copying: 'కాపీ అవుతోంది…', deleting: 'తొలగిస్తోంది…' },
+  ta: { start: 'அடுத்த படி தயாராகிறது…', answer: 'உங்கள் பதில் சேர்க்கப்படுகிறது…', revise: 'வரைவு புதுப்பிக்கப்படுகிறது…', retry: 'மீண்டும் முயற்சிக்கிறது…', continue: 'அடுத்த படி தயாராகிறது…', loading: 'சேமித்த கோரிக்கைகள் திறக்கப்படுகின்றன…', checking: 'எழுதும் விருப்பங்கள் சரிபார்க்கப்படுகின்றன…', save: 'இந்தச் சாதனத்தில் சேமிக்கப்படுகிறது…', saved: 'இந்தச் சாதனத்தில் சேமிக்கப்பட்டது', saveError: 'இந்தச் சாதனத்தில் சேமிக்க முடியவில்லை', copying: 'நகலெடுக்கப்படுகிறது…', deleting: 'நீக்கப்படுகிறது…' }
 };
 const freshSession = (demo) => {
   const { id: _demoId, createdAt: _createdAt, updatedAt: _updatedAt, ...details } = demo;
@@ -346,7 +346,6 @@ function SpeechFeedback({ speech, language }) {
     </div>}
     {speech.finishing && <p className="support-note" role="status">{voiceCopy.finishing}</p>}
     {speech.recognitionError && <p className="support-note" role="alert">{voiceCopy.error}</p>}
-    {!speech.listening && speech.voicesReady && !speech.voiceAvailable && <p className="support-note" role="status">{VOICE_STATUS[language] || VOICE_STATUS.en}</p>}
     {!speech.supported && <p className="support-note">{(EXTRA[language] || EXTRA.en).voiceUnavailable}</p>}
   </div>;
 }
@@ -381,6 +380,9 @@ export default function App() {
   const [aiMode, setAiMode] = useState('loading');
   const [aiConfigured, setAiConfigured] = useState(false);
   const [aiBusy, setAiBusy] = useState(false);
+  const [aiAction, setAiAction] = useState('start');
+  const [actionBusy, setActionBusy] = useState('');
+  const [persistenceStatus, setPersistenceStatus] = useState('saved');
   const [aiError, setAiError] = useState('');
   const [fieldInput, setFieldInput] = useState('');
   const [pendingRetry, setPendingRetry] = useState(null);
@@ -391,6 +393,7 @@ export default function App() {
   const t = COPY[language] || COPY.en;
   const x = EXTRA[language] || EXTRA.en;
   const ui = FLOW_TEXT[language] || FLOW_TEXT.en;
+  const statusCopy = ACTION_STATUS[language] || ACTION_STATUS.en;
   const toastText = ui[toast] || toast;
   const speech = useSpeech(language || 'hi', (text) => processVoice(text));
   const speechCaptureActive = speech.listening || speech.finishing;
@@ -405,7 +408,24 @@ export default function App() {
     const today = Date.now();
     setSessions((current) => current.map((session) => today - session.updatedAt > 30 * 86400000 && session.fields && !session.expired ? expirePrivateData(session) : session));
   }, [storageReady]);
-  useEffect(() => { if (storageReady) saveSessions(sessions).catch(() => setToast('savedError')); }, [sessions, storageReady]);
+  useEffect(() => {
+    if (!storageReady) return undefined;
+    let current = true;
+    const timer = window.setTimeout(() => {
+      setPersistenceStatus('saving');
+      saveSessions(sessions).then(() => {
+        if (current) setPersistenceStatus('saved');
+      }).catch(() => {
+        if (current) setPersistenceStatus('error');
+      });
+    }, 220);
+    return () => { current = false; window.clearTimeout(timer); };
+  }, [sessions, storageReady]);
+  useEffect(() => {
+    if (!toast) return undefined;
+    const timer = window.setTimeout(() => setToast(''), 4000);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
   useEffect(() => { if (language) localStorage.setItem('akshara-language', language); }, [language]);
   useEffect(() => { if (!suppressAutoSpeech.current && language && !active) speak((COPY[language] || COPY.en).hello, language, speech.voices); }, [language, active?.id, speech.voices]);
   useEffect(() => {
@@ -428,12 +448,13 @@ export default function App() {
     setActive(updated); setSessions((all) => [updated, ...all.filter((item) => item.id !== updated.id)]);
   }
 
-  async function sendAssistantTurn(message, session = null, initialOverride, languageOverride = language) {
+  async function sendAssistantTurn(message, session = null, initialOverride, languageOverride = language, statusAction = '') {
     if (requestLock.current) return;
     requestLock.current = true;
-    setAiBusy(true); setAiError('');
     const turnLanguage = languageOverride;
     const initial = initialOverride ?? !session;
+    setAiAction(statusAction || (initial ? 'start' : session?.stage === 'questions' ? 'answer' : 'continue'));
+    setAiBusy(true); setAiError('');
     const base = session || {
       id: crypto.randomUUID(), createdAt: Date.now(), updatedAt: Date.now(), lang: turnLanguage, type: 'letter',
       request: message, transcript: message, fields: {}, answers: {}, missing: [], deferredFields: [],
@@ -523,7 +544,7 @@ export default function App() {
   }
   function createFromText(text) {
     if (containsSecret(text)) { setTyped(''); setToast('answerSecret'); return; }
-    if (aiMode === 'groq') { setTyped(text); sendAssistantTurn(text); return; }
+    if (aiMode === 'groq') { setTyped(text); sendAssistantTurn(text, null, undefined, language, 'start'); return; }
     if (selectedTemplate) {
       const session = createDemoSession(text, language, selectedTemplate);
       updateSession(session);
@@ -545,12 +566,12 @@ export default function App() {
     const prompt = (TURN_PROMPTS[language] || TURN_PROMPTS.en).accept;
     const ready = { ...next, stage: 'questions' };
     updateSession(ready);
-    if (aiMode === 'groq') sendAssistantTurn(prompt, ready);
+    if (aiMode === 'groq') sendAssistantTurn(prompt, ready, undefined, language, 'continue');
     else updateSession({ ...ready, draft: createOfflineDraft(ready), stage: 'draft' });
   }
   function changeType(type) {
     const next = { ...active, type, formatConfirmed: true, stage: 'questions', question: '', missing: [] };
-    if (aiMode === 'groq') { updateSession(next); sendAssistantTurn((TURN_PROMPTS[language] || TURN_PROMPTS.en).change(type), next); return; }
+    if (aiMode === 'groq') { updateSession(next); sendAssistantTurn((TURN_PROMPTS[language] || TURN_PROMPTS.en).change(type), next, undefined, language, 'continue'); return; }
     const stage = deriveStage(next);
     const draft = stage === 'draft' ? createOfflineDraft(next) : '';
     updateSession({ ...next, draft, stage });
@@ -571,7 +592,7 @@ export default function App() {
         stage: 'draft'
       };
       setFieldInput(''); setTyped('');
-      sendAssistantTurn(answer, answerSession);
+      sendAssistantTurn(answer, answerSession, undefined, language, 'answer');
       return;
     }
     const field = nextUnansweredField(active);
@@ -623,17 +644,19 @@ export default function App() {
     const next = skipCurrentField(active);
     const draft = materializeDraft(next.draft || (aiMode === 'groq' ? '' : createOfflineDraft(next)), next.fields, next.privateValues || {});
     updateSession({ ...next, draft, stage: deriveStage({ ...next, draft }) });
-    if (aiMode === 'groq') sendAssistantTurn((TURN_PROMPTS[language] || TURN_PROMPTS.en).accept, { ...next, draft });
+    if (aiMode === 'groq') sendAssistantTurn((TURN_PROMPTS[language] || TURN_PROMPTS.en).accept, { ...next, draft }, undefined, language, 'continue');
   }
   function retryAssistant() {
     if (!pendingRetry) return;
-    sendAssistantTurn(pendingRetry.message, pendingRetry.session, pendingRetry.initial);
+    sendAssistantTurn(pendingRetry.message, pendingRetry.session, pendingRetry.initial, language, 'retry');
   }
   async function askGroq() {
-    sendAssistantTurn((TURN_PROMPTS[language] || TURN_PROMPTS.en).revise, { ...active, stage: 'draft' });
+    sendAssistantTurn((TURN_PROMPTS[language] || TURN_PROMPTS.en).revise, { ...active, stage: 'draft' }, undefined, language, 'revise');
   }
   async function copyDraft() {
+    setActionBusy('copy');
     try { await navigator.clipboard.writeText(localDraft(active)); setToast('copied'); } catch { setToast('copyFailed'); }
+    finally { setActionBusy(''); }
   }
   function deleteSession(id) {
     if (!window.confirm(ui.deleteOne)) return;
@@ -641,7 +664,10 @@ export default function App() {
   }
   async function deleteAll() {
     if (!window.confirm(ui.deleteAll)) return;
-    await deleteEverything(); setSessions([]); setActive(null); setToast('deletedAll');
+    setActionBusy('deleteAll');
+    try { await deleteEverything(); setSessions([]); setActive(null); setToast('deletedAll'); }
+    catch { setPersistenceStatus('error'); setToast('savedError'); }
+    finally { setActionBusy(''); }
   }
   function openSession(session) {
     const restored = { ...session, formatConfirmed: session.formatConfirmed ?? session.stage !== 'confirm', stage: session.stage === 'finish' ? 'draft' : session.stage };
@@ -703,42 +729,44 @@ export default function App() {
   if (!language) return <main className="welcome"><div className="brand">अक्षर <span>Akshara</span></div><div className="welcome-card"><div className="sun-mark">अ</div><h1>अपनी भाषा चुनें<br /><span>Choose your language</span></h1><div className="language-grid">{Object.entries(COPY).map(([code, copy]) => <button key={code} className="language-choice" onClick={() => setLanguage(code)}><strong>{copy.name}</strong><span>{({ hi: 'हिन्दी', te: 'తెలుగు', ta: 'தமிழ்', en: 'English' })[code]}</span></button>)}</div><p className="welcome-note">You can change this later.</p></div></main>;
 
   return <main className="app-shell">
-    <header className="topbar"><div className="brand">अक्षर <span>Akshara</span></div><label className="language-select"><span>{t.lang}</span><select aria-label={t.lang} value={language} onChange={(event) => changeLanguage(event.target.value)} disabled={aiBusy}>{Object.entries(COPY).map(([code, copy]) => <option key={code} value={code}>{copy.name}</option>)}</select></label></header>
+    <header className="topbar"><div className="brand">अक्षर</div><label className="language-select"><select aria-label={t.lang} value={language} onChange={(event) => changeLanguage(event.target.value)} disabled={aiBusy}>{Object.entries(COPY).map(([code, copy]) => <option key={code} value={code}>{copy.name}</option>)}</select></label></header>
+    {aiMode === 'loading' && !active && <div className="action-status mode-loading" role="status"><span className="button-spinner" aria-hidden="true"/>{statusCopy.checking}</div>}
     {!speechCaptureActive && aiConfigured && !active && <div className="mode-bar"><div className="mode-switch" role="group" aria-label={(MODE_SWITCH_COPY[language] || MODE_SWITCH_COPY.en).label}>{['groq', 'demo'].map((mode) => <button key={mode} type="button" className={aiMode === mode ? 'selected' : ''} aria-pressed={aiMode === mode} onClick={() => selectMode(mode)} disabled={aiBusy}>{(MODE_SWITCH_COPY[language] || MODE_SWITCH_COPY.en)[mode === 'groq' ? 'ai' : 'demo']}</button>)}</div></div>}
     {!active ? <>
       <section className="hero"><p className="eyebrow">{t.hello}</p><h1>{t.title}</h1><p className="hero-copy">{t.subtitle}</p>
-        {aiMode !== 'groq' && !selectedTemplate && <div className="template-picker"><h2>{TEMPLATE_PROMPT[language] || TEMPLATE_PROMPT.en}</h2><div className="template-grid">{['pension', 'whatsapp', 'email'].map((type) => <button className="template-choice" key={type} onClick={() => { setActive(null); setAiError(''); setSelectedTemplate(type); }}><span>{type === 'pension' ? '✉️' : type === 'email' ? '📧' : '💬'}</span>{(DEMO_FLOWS[language] || DEMO_FLOWS.en)[type]}</button>)}</div></div>}
+        {aiMode === 'demo' && !selectedTemplate && <div className="template-picker"><h2>{TEMPLATE_PROMPT[language] || TEMPLATE_PROMPT.en}</h2><div className="template-grid">{['pension', 'whatsapp', 'email'].map((type) => <button className="template-choice" key={type} onClick={() => { setActive(null); setAiError(''); setSelectedTemplate(type); }}><span>{type === 'pension' ? '✉️' : type === 'email' ? '📧' : '💬'}</span>{(DEMO_FLOWS[language] || DEMO_FLOWS.en)[type]}</button>)}</div></div>}
         {(aiMode === 'groq' || selectedTemplate) && <>
         {selectedTemplate && <>
           <p className="selected-template">{(DEMO_FLOWS[language] || DEMO_FLOWS.en)[selectedTemplate]} <button className="text-button" onClick={() => { setSelectedTemplate(''); setTyped(''); }}>{TEMPLATE_CHANGE[language] || TEMPLATE_CHANGE.en}</button></p>
           <p className="support-note demo-guidance">{(DEMO_GUIDANCE[language] || DEMO_GUIDANCE.en)[selectedTemplate]}</p>
         </>}
-        <button className={`mic-button ${speech.listening ? 'listening' : ''}`} onClick={() => speechCaptureActive ? speech.stop() : speech.start()} aria-label={speechCaptureActive ? t.stop : t.tap} aria-pressed={speech.listening}><span className="mic-icon">{speechCaptureActive ? (speech.finishing ? '…' : '✓') : '🎙'}</span><span>{speech.finishing ? (VOICE_COPY[language] || VOICE_COPY.en).finishing : speech.listening ? t.stop : t.tap}</span></button>
+        <button className={`mic-button ${speech.listening ? 'listening' : ''}`} onClick={() => speechCaptureActive ? speech.stop() : speech.start()} disabled={aiBusy} aria-label={speechCaptureActive ? t.stop : t.tap} aria-pressed={speech.listening}><span className="mic-icon">{speechCaptureActive ? (speech.finishing ? '…' : '✓') : '🎙'}</span><span>{speech.finishing ? (VOICE_COPY[language] || VOICE_COPY.en).finishing : speech.listening ? t.stop : t.tap}</span></button>
         <SpeechFeedback speech={speech} language={language}/>
         {!speechCaptureActive && <>
           <div className="or-divider"><span />{t.micHelp}<span /></div>
-          <form className="request-form" onSubmit={(event) => { event.preventDefault(); beginRequest(); }}><input value={typed} onChange={(event) => { setTyped(event.target.value); setAiError(''); setPendingRetry(null); }} placeholder={selectedTemplate ? (DEMO_PLACEHOLDERS[language] || DEMO_PLACEHOLDERS.en)[selectedTemplate] : requestPlaceholder[language]} aria-label={t.tap}/><button className="send-button" type="submit" aria-label={t.start}>➜</button></form>
+          <form className="request-form" onSubmit={(event) => { event.preventDefault(); beginRequest(); }} aria-busy={aiBusy}><input value={typed} onChange={(event) => { setTyped(event.target.value); setAiError(''); setPendingRetry(null); }} placeholder={selectedTemplate ? (DEMO_PLACEHOLDERS[language] || DEMO_PLACEHOLDERS.en)[selectedTemplate] : requestPlaceholder[language]} aria-label={selectedTemplate ? (DEMO_FLOWS[language] || DEMO_FLOWS.en)[selectedTemplate] : t.title} disabled={aiBusy}/><button className={`send-button ${aiBusy ? 'is-loading' : ''}`} type="submit" aria-label={aiBusy ? statusCopy[aiAction] || statusCopy.start : t.start} disabled={aiBusy}>{aiBusy ? <span className="button-spinner" aria-hidden="true"/> : '➜'}</button></form>
+          {aiBusy && <div className="action-status" role="status" aria-live="polite"><span className="button-spinner" aria-hidden="true"/>{statusCopy[aiAction] || statusCopy.start}</div>}
           {aiError && <div className="error-block" role="alert"><p className="error-note">{aiError}</p>{pendingRetry && <button className="secondary-button" onClick={retryAssistant} disabled={aiBusy}>{ui.retry}</button>}{aiConfigured && <button className="secondary-button" onClick={continueInDemo} disabled={aiBusy}>{(MODE_SWITCH_COPY[language] || MODE_SWITCH_COPY.en).continueDemo}</button>}</div>}
           {aiMode !== 'groq' && <p className="support-note">Speak in {({ hi: 'Hindi', te: 'Telugu', ta: 'Tamil', en: 'English' })[language] || 'your selected language'} or type below. The sample will ask one short follow-up.</p>}
         </>}
         </>}
       </section>
-      {!speechCaptureActive && <section className="saved-section"><details className="saved-details"><summary className="section-heading"><h2>{t.letters}</h2><span>{sorted.length}</span></summary>{sorted.length ? <div className="saved-list">{sorted.map((session) => <article className="saved-card" key={session.id}><button className="saved-open" onClick={() => openSession(session)}><span className="saved-icon">{session.type === 'whatsapp' ? '💬' : '📄'}</span><span><strong>{session.recipient || ui.newRequest}</strong><small>{labelType(session.type, language)} · {new Date(session.updatedAt).toLocaleDateString(locale[language] || 'en-IN')}</small></span></button><button className="icon-button" onClick={() => deleteSession(session.id)} aria-label={t.delete}>⌫</button></article>)}</div> : <div className="empty-saved"><p>{x.savedEmpty}</p></div>}{sorted.length > 0 && <button className="text-button delete-all" onClick={deleteAll}>{x.deleteAll}</button>}</details></section>}
+      {!speechCaptureActive && <section className="saved-section"><details className="saved-details"><summary className="section-heading"><h2>{t.letters}</h2><span>{storageReady ? sorted.length : '...'}</span></summary>{sorted.length ? <div className="saved-list">{sorted.map((session) => <article className="saved-card" key={session.id}><button className="saved-open" onClick={() => openSession(session)}><span className="saved-icon">{session.type === 'whatsapp' ? '💬' : '📄'}</span><span><strong>{session.recipient || ui.newRequest}</strong><small>{labelType(session.type, language)} · {new Date(session.updatedAt).toLocaleDateString(locale[language] || 'en-IN')}</small></span></button><button className="icon-button" onClick={() => deleteSession(session.id)} aria-label={t.delete}><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h16M9 7V4h6v3M19 7l-1 13H6L5 7M10 11v5M14 11v5"/></svg></button></article>)}</div> : <div className="empty-saved"><p>{storageReady ? x.savedEmpty : statusCopy.loading}</p></div>}</details>{sorted.length > 0 && <button className="text-button delete-all" onClick={deleteAll} disabled={actionBusy === 'deleteAll'} aria-label={x.deleteAll}>{actionBusy === 'deleteAll' ? <><span className="button-spinner" aria-hidden="true"/>{statusCopy.deleting}</> : x.deleteAll}</button>}</section>}
     </> : <section className="flow-panel">
-      <button className="back-link" onClick={() => setActive(null)}>← {t.back}</button>
-      <div className="progress-track"><span style={{ width: active.stage === 'confirm' ? '25%' : ['questions', 'confirmField'].includes(active.stage) ? '48%' : active.stage === 'draft' ? '76%' : '100%' }} /></div>
+      <button className="back-link" onClick={() => setActive(null)} disabled={aiBusy}>← {t.back}</button>
+      <div className="progress-track" role="progressbar" aria-label={x.detailsStep} aria-valuemin={1} aria-valuemax={4} aria-valuenow={active.stage === 'confirm' ? 1 : ['questions', 'confirmField'].includes(active.stage) ? 2 : active.stage === 'draft' ? 3 : 4}><span style={{ width: active.stage === 'confirm' ? '25%' : ['questions', 'confirmField'].includes(active.stage) ? '48%' : active.stage === 'draft' ? '76%' : '100%' }} /></div>
       {active.expired && <div className="notice">{(SESSION_TEXT[language] || SESSION_TEXT.en).expired}</div>}
-      {aiBusy && <div className="ai-progress" role="status">{ui.waiting}</div>}
+      {aiBusy && <div className="action-status" role="status" aria-live="polite"><span className="button-spinner" aria-hidden="true"/>{statusCopy[aiAction] || statusCopy.start}</div>}
       {aiError && <div className="error-block" role="alert"><p className="error-note">{aiError}</p>{pendingRetry && <button className="secondary-button" onClick={retryAssistant} disabled={aiBusy}>{ui.retry}</button>}{aiConfigured && <button className="secondary-button" onClick={continueInDemo} disabled={aiBusy}>{(MODE_SWITCH_COPY[language] || MODE_SWITCH_COPY.en).continueDemo}</button>}</div>}
       {active.stage === 'retry' && <div className="flow-card"><span className="step-icon">↻</span><p className="eyebrow">{ui.retry}</p><p className="flow-copy">{ui.aiFailure}</p></div>}
       {active.stage === 'confirm' && <div className="flow-card"><span className="step-icon">✍️</span><p className="eyebrow">{x.formatStep}</p><h1>{labelType(active.type, language)}</h1><p className="flow-copy">{((SESSION_TEXT[language] || SESSION_TEXT.en).formatConfirm || SESSION_TEXT.en.formatConfirm)[active.type] || SESSION_TEXT.en.formatConfirm.letter}</p><div className="button-row"><button className="primary-button" onClick={() => acceptType(active.type)} disabled={aiBusy}>✓ {x.yes}</button><button className="secondary-button" onClick={() => sendAssistantTurn(active.request || active.transcript || '', active, true)} disabled={aiBusy}>↻ {x.retry}</button></div><div className="format-options">{['letter', 'email', 'whatsapp'].map((type) => <button key={type} onClick={() => changeType(type)} disabled={aiBusy}>{labelType(type, language)}</button>)}</div></div>}
       {active.stage === 'questions' && <div className="flow-card"><span className="step-icon">❓</span><p className="eyebrow">{x.detailsStep}</p><div className="progress-label">{x.oneQuestion}</div><h1>{active.question || `${(SESSION_TEXT[language] || SESSION_TEXT.en).fieldPrompt} ${displayFieldName(nextUnansweredField(active), language)}`}</h1>{!speechCaptureActive && <p className="flow-copy">{x.numberHint}</p>}<button className={`mic-button small ${speech.listening ? 'listening' : ''}`} onClick={() => speechCaptureActive ? speech.stop() : speech.start()} disabled={aiBusy || speech.finishing}>{speech.finishing ? (VOICE_COPY[language] || VOICE_COPY.en).finishing : speech.listening ? `✓ ${t.stop}` : `🎙 ${t.tap}`}</button><SpeechFeedback speech={speech} language={language}/>{!speechCaptureActive && <><div className="request-form answer-form"><input value={fieldInput || typed} onChange={(event) => { setFieldInput(event.target.value); setTyped(event.target.value); setAiError(''); setPendingRetry(null); }} placeholder={ui.answerPlaceholder}/><button className="send-button" onClick={() => submitAnswer(fieldInput || typed)} disabled={aiBusy}>➜</button></div><button className="text-button" onClick={skipAnswer} disabled={aiBusy}>{ui.skip}</button></>}</div>}
       {active.stage === 'confirmField' && <div className="flow-card"><span className="step-icon">🔢</span><p className="eyebrow">{x.detailsStep}</p><h1>{ui.confirmField}</h1><p className="request-quote">{ui.confirmValue(displayFieldName(active.pendingFieldConfirmation?.field, language), groupedReadback(active.pendingFieldConfirmation?.value || ''))}</p><p className="prompt-line">{ui.confirmQuestion}</p><div className="button-row"><button className="primary-button" onClick={confirmSensitiveAnswer} disabled={aiBusy}>✓ {ui.yes}</button><button className="secondary-button" onClick={correctSensitiveAnswer} disabled={aiBusy}>{ui.no}</button></div></div>}
-      {active.stage === 'draft' && <div className="flow-card draft-card"><span className="step-icon">📄</span><p className="eyebrow">{x.draftStep}</p><div className="draft-type">{labelType(active.type, language)}</div><textarea className="draft-editor" value={active.draft || ''} onChange={(event) => updateSession({ ...active, draft: event.target.value })} aria-label={(SESSION_TEXT[language] || SESSION_TEXT.en).draftLabel}/><p className="flow-copy">{t.change}</p><button className="text-button talk-more" onClick={() => speechCaptureActive ? speech.stop() : speech.start()} disabled={speech.finishing}>{speechCaptureActive ? `✓ ${t.stop}` : `🎙 ${(VOICE_COPY[language] || VOICE_COPY.en).talkMore}`}</button><SpeechFeedback speech={speech} language={language}/><div className="button-row"><button className="primary-button" onClick={() => updateSession({ ...active, stage: 'finish' })}>{t.next} →</button><button className="secondary-button" onClick={copyDraft}>{t.copy}</button></div></div>}
-      {active.stage === 'finish' && <div className="flow-card"><span className="step-icon">🌼</span><p className="eyebrow">{x.readyStep}</p><h1>{x.ready}</h1><p className="flow-copy">{active.type === 'letter' ? x.letterHelp : active.type === 'email' ? x.emailHelp : active.type === 'whatsapp' ? x.whatsappHelp : x.formHelp}</p><div className="draft-type finish-type">{labelType(active.type, language)}</div><pre className="finish-preview">{localDraft(active)}</pre><div className="button-row vertical"><button className="primary-button" onClick={() => active.type === 'whatsapp' ? window.open(`https://wa.me/?text=${encodeURIComponent(localDraft(active))}`, '_blank', 'noopener,noreferrer') : active.type === 'email' ? window.location.href = emailCompose(active) : window.print()}>{active.type === 'whatsapp' ? t.whatsapp : active.type === 'email' ? t.email : t.print}</button><button className="secondary-button" onClick={copyDraft}>{t.copy}</button></div><button className="text-button" onClick={() => { setActive(null); setTyped(''); setPendingRetry(null); }}>{t.done} · {x.toHome}</button></div>}
+      {active.stage === 'draft' && <div className="flow-card draft-card"><span className="step-icon">📄</span><p className="eyebrow">{x.draftStep}</p><div className="draft-type">{labelType(active.type, language)}</div><textarea className="draft-editor" value={active.draft || ''} onChange={(event) => updateSession({ ...active, draft: event.target.value })} aria-label={(SESSION_TEXT[language] || SESSION_TEXT.en).draftLabel}/><p className="flow-copy">{t.change}</p><button className="text-button talk-more" onClick={() => speechCaptureActive ? speech.stop() : speech.start()} disabled={speech.finishing}>{speechCaptureActive ? `✓ ${t.stop}` : `🎙 ${(VOICE_COPY[language] || VOICE_COPY.en).talkMore}`}</button><SpeechFeedback speech={speech} language={language}/><div className="button-row"><button className="primary-button" onClick={() => updateSession({ ...active, stage: 'finish' })}>{t.next} →</button><button className="secondary-button" onClick={copyDraft} disabled={actionBusy === 'copy'}>{actionBusy === 'copy' ? statusCopy.copying : t.copy}</button></div></div>}
+      {active.stage === 'finish' && <div className="flow-card"><span className="step-icon">🌼</span><p className="eyebrow">{x.readyStep}</p><h1>{x.ready}</h1><p className="flow-copy">{active.type === 'letter' ? x.letterHelp : active.type === 'email' ? x.emailHelp : active.type === 'whatsapp' ? x.whatsappHelp : x.formHelp}</p><div className="draft-type finish-type">{labelType(active.type, language)}</div><pre className="finish-preview">{localDraft(active)}</pre><div className="button-row vertical"><button className="primary-button" onClick={() => active.type === 'whatsapp' ? window.open(`https://wa.me/?text=${encodeURIComponent(localDraft(active))}`, '_blank', 'noopener,noreferrer') : active.type === 'email' ? window.location.href = emailCompose(active) : window.print()}>{active.type === 'whatsapp' ? t.whatsapp : active.type === 'email' ? t.email : t.print}</button><button className="secondary-button" onClick={copyDraft} disabled={actionBusy === 'copy'}>{actionBusy === 'copy' ? statusCopy.copying : t.copy}</button></div><button className="text-button" onClick={() => { setActive(null); setTyped(''); setPendingRetry(null); }}>{t.done} · {x.toHome}</button></div>}
       <button className="delete-active" onClick={() => deleteSession(active.id)}>⌫ {x.deleteRequest}</button>
     </section>}
-    {toast && <div role="status" className="toast" onClick={() => setToast('')}>{toastText} <button>×</button></div>}
-    <footer className="footer-note">{ui.footer}</footer>
+    {toast && <div role="status" aria-live="polite" className="toast">{toastText}<button type="button" aria-label={t.cancel} onClick={() => setToast('')}>×</button></div>}
+    <footer className="footer-note" role="status" aria-live="polite">{actionBusy === 'copy' ? statusCopy.copying : actionBusy === 'deleteAll' ? statusCopy.deleting : storageReady ? statusCopy[persistenceStatus === 'saving' ? 'save' : persistenceStatus === 'error' ? 'saveError' : 'saved'] : statusCopy.loading}</footer>
   </main>;
 }
