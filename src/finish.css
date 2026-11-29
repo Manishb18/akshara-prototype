@@ -1,6 +1,6 @@
 .finish-preview {
-  max-height: 250px;
-  overflow: auto;
+  max-height: none;
+  overflow: visible;
   white-space: pre-wrap;
   text-align: left;
   border: 1px solid #e6ddcb;
@@ -11,6 +11,23 @@
   line-height: 1.6;
   font-family: inherit;
   color: #39352e;
+}
+
+@media print {
+  .mode-bar {
+    display: none !important;
+  }
+
+  .finish-preview {
+    max-height: none;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: #fff;
+    color: #000;
+    font: 12pt/1.6 Georgia, serif;
+  }
 }
 
 .delete-all {
@@ -36,9 +53,223 @@
   font-size: 13px;
 }
 
+.template-picker {
+  margin: 18px 0 8px;
+}
+
+.template-picker h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+
+.template-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.template-choice {
+  min-height: 78px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 5px;
+  border: 1px solid #e7dcc6;
+  border-radius: 16px;
+  background: #fffdf8;
+  color: #51483b;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.template-choice span {
+  font-size: 21px;
+}
+
+.mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 8px;
+}
+
+.mode-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid #ecdfc6;
+  border-radius: 999px;
+  background: #fffdf8;
+}
+
+.mode-switch button {
+  border: 0;
+  border-radius: 999px;
+  min-height: 34px;
+  padding: 5px 10px;
+  background: transparent;
+  color: #766e62;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mode-switch button.selected {
+  background: #6f8c52;
+  color: #fff;
+}
+
+.selected-template {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 12px 0;
+  color: #766e62;
+  font-size: 14px;
+}
+
+.selected-template .text-button {
+  padding: 4px;
+}
+
+.talk-more {
+  display: block;
+  margin: 7px auto;
+}
+
 .ai-progress {
   text-align: center;
   padding: 10px;
   color: #6f8158;
   font-weight: 700;
+}
+
+.error-block {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin: 8px 0 14px;
+  text-align: center;
+}
+
+.error-block .error-note {
+  margin: 4px 0;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: .62;
+}
+
+.speech-feedback {
+  width: min(100%, 390px);
+  margin: 8px auto 0;
+}
+
+.speech-capture {
+  border: 1px solid #e8d5b2;
+  border-radius: 14px;
+  background: #fff8e9;
+  padding: 12px 14px;
+  color: #51483b;
+  text-align: left;
+}
+
+.speech-capture p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.speech-capture .speech-transcript {
+  margin-top: 7px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.speech-feedback .support-note {
+  margin: 7px 0 0;
+  line-height: 1.5;
+}
+
+.secondary-options,
+.saved-details {
+  border-top: 1px solid #ecdfc8;
+  padding: 13px 0;
+  text-align: left;
+}
+
+.secondary-options > summary {
+  width: fit-content;
+  margin: auto;
+  color: #6d8151;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 5px 10px;
+}
+
+.secondary-options > summary::before {
+  content: '＋';
+  margin-right: 7px;
+}
+
+.secondary-options[open] > summary::before {
+  content: '−';
+}
+
+.secondary-options .demo-row {
+  margin-top: 12px;
+}
+
+.saved-section {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.saved-details > summary {
+  cursor: pointer;
+  list-style-position: inside;
+  margin-bottom: 0;
+}
+
+.saved-details[open] > summary {
+  margin-bottom: 12px;
+}
+
+.saved-details .section-heading h2 {
+  display: inline;
+  font-size: 17px;
+}
+
+.saved-details .section-heading > span {
+  display: inline-block;
+  margin-left: 5px;
+}
+
+.saved-details > summary::marker {
+  content: '';
+}
+
+.saved-details > summary::before {
+  content: '▸';
+  color: #6d8151;
+  margin-right: 9px;
+}
+
+.saved-details[open] > summary::before {
+  content: '▾';
+}
+
+@media (max-width: 480px) {
+  .mic-button {
+    width: 100%;
+    max-width: 360px;
+    min-height: 70px;
+  }
+
+  .speech-capture {
+    font-size: 16px;
+  }
 }
