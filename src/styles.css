@@ -16,7 +16,7 @@
 @media(max-width:480px){
   .app-shell{min-height:100dvh;display:flex;flex-direction:column;gap:14px;padding:16px 16px max(16px,env(safe-area-inset-bottom))}
   .mode-bar{margin-top:0}
-  .hero{flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-evenly;gap:8px;padding:22px 18px}
+  .hero{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:22px 18px}
   .hero>.eyebrow{display:none}
   .hero .hero-copy{margin:8px auto 12px}
   .hero .mic-button{margin-top:8px}

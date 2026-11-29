@@ -102,27 +102,50 @@ const demoQuestions = {
   }
 };
 
+const DEMO_SCENARIO = { pension: 'pension', whatsapp: 'birthday', email: 'electricity' };
+const NAME_FIELD = { hi: 'आपका नाम', te: 'మీ పేరు', ta: 'உங்கள் பெயர்', en: 'Your name' };
+
+const demoScenario = (type, language) => {
+  const scenario = scenarios[DEMO_SCENARIO[type] || 'pension'];
+  return scenario[language] || scenario.en;
+};
+
+export function demoRequest(type, language) {
+  return demoScenario(type, language).request;
+}
+
+// Demo mode has no AI, so it recognises the three sample needs by keyword in any supported language.
+export function detectDemoTemplate(text) {
+  const value = String(text || '').toLowerCase();
+  if (/birthday|janamdin|जन्मदिन|పుట్టినరోజు|பிறந்தநாள்/i.test(value)) return 'whatsapp';
+  if (/pension|पेंशन|పెన్షన్|ஓய்வூதிய|பென்ஷன்/i.test(value)) return 'pension';
+  if (/electricity|bijli|current bill|बिजली|बिल|కరెంట్|విద్యుత్|బిల్లు|மின்/i.test(value)) return 'email';
+  return '';
+}
+
 export function createDemoSession(text, language, type) {
-  const [field, question] = (demoQuestions[type] || demoQuestions.pension)[language] || demoQuestions[type]?.en || demoQuestions.pension.en;
-  const pensionOffices = { hi: 'पेंशन कार्यालय', te: 'పెన్షన్ కార్యాలయం', ta: 'ஓய்வூதிய அலுவலகம்', en: 'Pension Office' };
-  const outputType = type === 'pension' ? 'letter' : type;
+  const scenario = demoScenario(type, language);
+  const [field] = Object.keys(scenario.fields);
+  const fields = { [field]: '' };
+  // Letters and emails are signed, so ask for the sender's name as a second short question.
+  if (type !== 'whatsapp') fields[NAME_FIELD[language] || NAME_FIELD.en] = '';
   return createSession({
     text,
     language,
     id: crypto.randomUUID(),
     initial: {
-      type: outputType,
+      type: scenario.type,
       formatConfirmed: true,
       stage: 'questions',
       demoFlow: type,
       transcript: text,
       intent: text,
-      recipient: type === 'pension' ? pensionOffices[language] || pensionOffices.en : '',
-      fields: { [field]: '' },
+      recipient: scenario.recipient,
+      fields,
       missing: [field],
-      question,
+      question: scenario.question,
       request: text,
-      skipSensitiveConfirmation: true
+      draft: scenario.draft
     }
   });
 }

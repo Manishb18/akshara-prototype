@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { deleteEverything, loadSessions, saveSessions } from './storage.js';
-import { createDemoSession, createOfflineDraft, localizeDemo, materializeDraft } from './assistant.js';
+import { createDemoSession, createOfflineDraft, demoRequest, detectDemoTemplate, localizeDemo, materializeDraft } from './assistant.js';
 import { applyAnswer, applyAssistantResult, createSession, deriveStage, isSensitiveField, maskPrivateText, nextUnansweredField, safeStateForAssistant, skipCurrentField, tokenForField, validateAssistantResult } from './flow.js';
 import './finish.css';
 
@@ -115,7 +115,14 @@ const freshSession = (demo) => {
 };
 const containsSecret = (text) => /\b(?:otp|one[ -]?time password|pin|cvv|cvc|password|upi pin)\b/i.test(text)
   || /पासवर्ड|ओटीपी|पिन|கடவுச்சொல்|ஒருமுறை கடவுச்சொல்|பின்|ரகசிய எண்|పాస్‌వర్డ్|ఒటిపి|పిన్|రహస్య సంఖ్య/i.test(text);
-const isAffirmative = (text) => /^(?:yes|yeah|haan)\b/i.test(text.trim()) || /^(?:हाँ|जी|अवును|సరే|ஆம்|சரி)/u.test(text.trim());
+const isAffirmative = (text) => /^(?:yes|yeah|haan)\b/i.test(text.trim()) || /^(?:हाँ|हां|जी|ठीक|అవును|సరే|ஆம்|ஆமா|சரி)/u.test(text.trim());
+const DEMO_NOTE = {
+  en: 'Demo mode (no AI key): say or type a pension, birthday or electricity bill request. The sample asks a short follow-up.',
+  hi: 'डेमो मोड (AI key नहीं): पेंशन, जन्मदिन या बिजली बिल के बारे में बोलें या लिखें। उदाहरण एक छोटा सवाल पूछेगा।',
+  te: 'డెమో మోడ్ (AI key లేదు): పెన్షన్, పుట్టినరోజు లేదా కరెంట్ బిల్లు గురించి చెప్పండి లేదా టైప్ చేయండి. నమూనా ఒక చిన్న ప్రశ్న అడుగుతుంది.',
+  ta: 'டெமோ முறை (AI key இல்லை): ஓய்வூதியம், பிறந்தநாள் அல்லது மின்கட்டணம் பற்றி பேசுங்கள் அல்லது தட்டச்சு செய்யுங்கள். மாதிரி ஒரு சிறிய கேள்வி கேட்கும்.'
+};
+const READBACK_LABEL = { en: 'Your answer', hi: 'आपका जवाब', te: 'మీ సమాధానం', ta: 'உங்கள் பதில்' };
 const DEMO_LABELS = {
   en: ['Pension letter', 'Birthday message', 'Bill complaint'],
   hi: ['पेंशन पत्र', 'जन्मदिन संदेश', 'बिजली बिल शिकायत'],
@@ -123,9 +130,17 @@ const DEMO_LABELS = {
   ta: ['ஓய்வூதியக் கடிதம்', 'பிறந்தநாள் வாழ்த்து', 'மின்கட்டணப் புகார்']
 };
 
+// Speech engines may return Devanagari, Telugu or Tamil digits; readback and masking need ASCII digits.
+const normalizeDigits = (text) => String(text || '').replace(/[०-९౦-౯௦-௯]/g, (digit) => {
+  const code = digit.charCodeAt(0);
+  return String(code - (code >= 0x0C66 ? 0x0C66 : code >= 0x0BE6 ? 0x0BE6 : 0x0966));
+});
+
 function groupedReadback(value) {
-  const digits = String(value || '').replace(/\D/g, '');
-  return digits.length >= 7 ? digits.match(/.{1,4}/g).join(' ') : value;
+  return String(value || '').replace(/\d[\d -]{5,}\d/g, (run) => {
+    const digits = run.replace(/\D/g, '');
+    return digits.length >= 7 ? digits.match(/.{1,4}/g).join(' ') : run;
+  });
 }
 
 const localDraft = (session) => materializeDraft(session?.draft, session?.fields, session?.privateValues);
@@ -433,10 +448,10 @@ export default function App() {
     if (!active) { lastSpoken.current = ''; return; }
     if (!speech.voiceAvailable) return;
     const messages = {
-      hi: { confirm: `यह प्रारूप ठीक रहेगा? ${active.type_reason || ''}`, confirmField: `${FLOW_TEXT.hi.confirmField}. ${displayFieldName(active.pendingFieldConfirmation?.field, 'hi')}: ${groupedReadback(active.pendingFieldConfirmation?.value || '')}`, draft: 'आपका मसौदा तैयार है। कुछ बदलना है?', finish: 'आपका मसौदा तैयार है।' },
-      te: { confirm: `ఈ రూపం సరిపోతుందా? ${active.type_reason || ''}`, confirmField: `${FLOW_TEXT.te.confirmField}. ${displayFieldName(active.pendingFieldConfirmation?.field, 'te')}: ${groupedReadback(active.pendingFieldConfirmation?.value || '')}`, draft: 'మీ ముసాయిదా సిద్ధంగా ఉంది. ఏమైనా మార్చాలా?', finish: 'మీ ముసాయిదా సిద్ధంగా ఉంది.' },
-      ta: { confirm: `இந்த வடிவம் சரியா? ${active.type_reason || ''}`, confirmField: `${FLOW_TEXT.ta.confirmField}. ${displayFieldName(active.pendingFieldConfirmation?.field, 'ta')}: ${groupedReadback(active.pendingFieldConfirmation?.value || '')}`, draft: 'உங்கள் வரைவு தயார். ஏதாவது மாற்ற வேண்டுமா?', finish: 'உங்கள் வரைவு தயார்.' },
-      en: { confirm: `Is this format right? ${active.type_reason || ''}`, confirmField: `${FLOW_TEXT.en.confirmField}. ${displayFieldName(active.pendingFieldConfirmation?.field, 'en')}: ${groupedReadback(active.pendingFieldConfirmation?.value || '')}`, draft: 'Your draft is ready. Would you like to change anything?', finish: 'Your draft is ready.' }
+      hi: { confirm: `यह प्रारूप ठीक रहेगा? ${active.type_reason || ''}`, confirmField: `${FLOW_TEXT.hi.confirmField}. ${(active.pendingFieldConfirmation?.field ? displayFieldName(active.pendingFieldConfirmation.field, 'hi') : READBACK_LABEL.hi)}: ${groupedReadback(active.pendingFieldConfirmation?.value || '')}`, draft: 'आपका मसौदा तैयार है। कुछ बदलना है?', finish: 'आपका मसौदा तैयार है।' },
+      te: { confirm: `ఈ రూపం సరిపోతుందా? ${active.type_reason || ''}`, confirmField: `${FLOW_TEXT.te.confirmField}. ${(active.pendingFieldConfirmation?.field ? displayFieldName(active.pendingFieldConfirmation.field, 'te') : READBACK_LABEL.te)}: ${groupedReadback(active.pendingFieldConfirmation?.value || '')}`, draft: 'మీ ముసాయిదా సిద్ధంగా ఉంది. ఏమైనా మార్చాలా?', finish: 'మీ ముసాయిదా సిద్ధంగా ఉంది.' },
+      ta: { confirm: `இந்த வடிவம் சரியா? ${active.type_reason || ''}`, confirmField: `${FLOW_TEXT.ta.confirmField}. ${(active.pendingFieldConfirmation?.field ? displayFieldName(active.pendingFieldConfirmation.field, 'ta') : READBACK_LABEL.ta)}: ${groupedReadback(active.pendingFieldConfirmation?.value || '')}`, draft: 'உங்கள் வரைவு தயார். ஏதாவது மாற்ற வேண்டுமா?', finish: 'உங்கள் வரைவு தயார்.' },
+      en: { confirm: `Is this format right? ${active.type_reason || ''}`, confirmField: `${FLOW_TEXT.en.confirmField}. ${(active.pendingFieldConfirmation?.field ? displayFieldName(active.pendingFieldConfirmation.field, 'en') : READBACK_LABEL.en)}: ${groupedReadback(active.pendingFieldConfirmation?.value || '')}`, draft: 'Your draft is ready. Would you like to change anything?', finish: 'Your draft is ready.' }
     };
     const phrase = active.stage === 'questions' ? active.question : (messages[language] || messages.en)[active.stage];
     const key = `${active.id}:${active.stage}:${phrase || ''}`;
@@ -501,7 +516,8 @@ export default function App() {
     } finally { requestLock.current = false; setAiBusy(false); }
   }
 
-  function processVoice(text) {
+  function processVoice(rawText) {
+    const text = normalizeDigits(rawText);
     setTyped(text);
     if (containsSecret(text)) { setTyped(''); setToast('answerSecret'); return; }
     if (!active) { createFromText(text); return; }
@@ -545,8 +561,9 @@ export default function App() {
   function createFromText(text) {
     if (containsSecret(text)) { setTyped(''); setToast('answerSecret'); return; }
     if (aiMode === 'groq') { setTyped(text); sendAssistantTurn(text, null, undefined, language, 'start'); return; }
-    if (selectedTemplate) {
-      const session = createDemoSession(text, language, selectedTemplate);
+    const template = selectedTemplate || detectDemoTemplate(text);
+    if (template) {
+      const session = createDemoSession(text, language, template);
       updateSession(session);
       setSelectedTemplate(''); setTyped('');
       return;
@@ -577,9 +594,15 @@ export default function App() {
     updateSession({ ...next, draft, stage });
   }
   function submitAnswer(value, source = 'typed') {
-    const answer = String(value || '').trim();
+    const answer = normalizeDigits(value).trim();
     if (!answer) return;
     if (containsSecret(answer)) { setFieldInput(''); setTyped(''); setToast('answerSecret'); return; }
+    if (aiMode === 'groq' && source !== 'confirmed' && /\d{4,}/.test(answer.replace(/[\s-]/g, ''))) {
+      // One combined answer may hold several details, so read it back as a whole.
+      updateSession({ ...active, stage: 'confirmField', pendingFieldConfirmation: { field: '', value: answer, source, ai: true } });
+      setFieldInput(''); setTyped('');
+      return;
+    }
     if (aiMode === 'groq') {
       const answerSession = {
         ...active,
@@ -614,6 +637,12 @@ export default function App() {
   function confirmSensitiveAnswer() {
     const pending = active?.pendingFieldConfirmation;
     if (!pending) return;
+    if (pending.ai) {
+      const restored = { ...active, pendingFieldConfirmation: null, stage: 'questions' };
+      setActive(restored);
+      sendAssistantTurn(pending.value, { ...restored, fields: {}, answers: {}, missing: [], deferredFields: [], question: '', questionField: '', stage: 'draft' }, undefined, language, 'answer');
+      return;
+    }
     const token = tokenForField(pending.field);
     const next = { ...active, pendingFieldConfirmation: null, stage: 'questions' };
     next.privateValues = { ...(next.privateValues || {}), [token]: pending.value };
@@ -626,6 +655,11 @@ export default function App() {
   function correctSensitiveAnswer() {
     const pending = active?.pendingFieldConfirmation;
     if (!pending) return;
+    if (pending.ai) {
+      updateSession({ ...active, pendingFieldConfirmation: null, stage: 'questions' });
+      setFieldInput(pending.value); setTyped(pending.value);
+      return;
+    }
     const next = { ...active, pendingFieldConfirmation: null, stage: 'questions', question: active.question || '' };
     next.answers = { ...(active.answers || {}) };
     delete next.answers[pending.field];
@@ -724,9 +758,9 @@ export default function App() {
       setPendingRetry(active.retryMessage ? { message: active.retryMessage, session: next, initial: Boolean(active.retryInitial) } : pendingRetry);
     }
   }
-  const beginRequest = () => { if (aiMode !== 'groq' && !selectedTemplate) return; if (typed.trim()) createFromText(typed.trim()); else speech.start(); };
+  const beginRequest = () => { if (aiMode === 'loading') return; if (typed.trim()) createFromText(typed.trim()); else speech.start(); };
 
-  if (!language) return <main className="welcome"><div className="brand">अक्षर <span>Akshara</span></div><div className="welcome-card"><div className="sun-mark">अ</div><h1>अपनी भाषा चुनें<br /><span>Choose your language</span></h1><div className="language-grid">{Object.entries(COPY).map(([code, copy]) => <button key={code} className="language-choice" onClick={() => setLanguage(code)}><strong>{copy.name}</strong><span>{({ hi: 'हिन्दी', te: 'తెలుగు', ta: 'தமிழ்', en: 'English' })[code]}</span></button>)}</div><p className="welcome-note">You can change this later.</p></div></main>;
+  if (!language) return <main className="welcome"><div className="brand">अक्षर <span>Akshara</span></div><div className="welcome-card"><div className="sun-mark">अ</div><h1>अपनी भाषा चुनें<br /><span>Choose your language</span></h1><div className="language-grid">{Object.entries(COPY).map(([code, copy]) => <button key={code} className="language-choice" onClick={() => setLanguage(code)}><strong>{copy.name}</strong>{code !== 'en' && <span>{({ hi: 'Hindi', te: 'Telugu', ta: 'Tamil' })[code]}</span>}</button>)}</div><p className="welcome-note">You can change this later.</p></div></main>;
 
   return <main className="app-shell">
     <header className="topbar"><div className="brand">अक्षर</div><label className="language-select"><select aria-label={t.lang} value={language} onChange={(event) => changeLanguage(event.target.value)} disabled={aiBusy}>{Object.entries(COPY).map(([code, copy]) => <option key={code} value={code}>{copy.name}</option>)}</select></label></header>
@@ -734,8 +768,8 @@ export default function App() {
     {!speechCaptureActive && aiConfigured && !active && <div className="mode-bar"><div className="mode-switch" role="group" aria-label={(MODE_SWITCH_COPY[language] || MODE_SWITCH_COPY.en).label}>{['groq', 'demo'].map((mode) => <button key={mode} type="button" className={aiMode === mode ? 'selected' : ''} aria-pressed={aiMode === mode} onClick={() => selectMode(mode)} disabled={aiBusy}>{(MODE_SWITCH_COPY[language] || MODE_SWITCH_COPY.en)[mode === 'groq' ? 'ai' : 'demo']}</button>)}</div></div>}
     {!active ? <>
       <section className="hero"><p className="eyebrow">{t.hello}</p><h1>{t.title}</h1><p className="hero-copy">{t.subtitle}</p>
-        {aiMode === 'demo' && !selectedTemplate && <div className="template-picker"><h2>{TEMPLATE_PROMPT[language] || TEMPLATE_PROMPT.en}</h2><div className="template-grid">{['pension', 'whatsapp', 'email'].map((type) => <button className="template-choice" key={type} onClick={() => { setActive(null); setAiError(''); setSelectedTemplate(type); }}><span>{type === 'pension' ? '✉️' : type === 'email' ? '📧' : '💬'}</span>{(DEMO_FLOWS[language] || DEMO_FLOWS.en)[type]}</button>)}</div></div>}
-        {(aiMode === 'groq' || selectedTemplate) && <>
+        {aiMode === 'demo' && !selectedTemplate && <div className="template-picker"><h2>{TEMPLATE_PROMPT[language] || TEMPLATE_PROMPT.en}</h2><div className="template-grid">{['pension', 'whatsapp', 'email'].map((type) => <button className="template-choice" key={type} onClick={() => { setActive(null); setAiError(''); setSelectedTemplate(type); setTyped(demoRequest(type, language)); }}><span>{type === 'pension' ? '✉️' : type === 'email' ? '📧' : '💬'}</span>{(DEMO_FLOWS[language] || DEMO_FLOWS.en)[type]}</button>)}</div></div>}
+        {aiMode !== 'loading' && <>
         {selectedTemplate && <>
           <p className="selected-template">{(DEMO_FLOWS[language] || DEMO_FLOWS.en)[selectedTemplate]} <button className="text-button" onClick={() => { setSelectedTemplate(''); setTyped(''); }}>{TEMPLATE_CHANGE[language] || TEMPLATE_CHANGE.en}</button></p>
           <p className="support-note demo-guidance">{(DEMO_GUIDANCE[language] || DEMO_GUIDANCE.en)[selectedTemplate]}</p>
@@ -747,7 +781,7 @@ export default function App() {
           <form className="request-form" onSubmit={(event) => { event.preventDefault(); beginRequest(); }} aria-busy={aiBusy}><input value={typed} onChange={(event) => { setTyped(event.target.value); setAiError(''); setPendingRetry(null); }} placeholder={selectedTemplate ? (DEMO_PLACEHOLDERS[language] || DEMO_PLACEHOLDERS.en)[selectedTemplate] : requestPlaceholder[language]} aria-label={selectedTemplate ? (DEMO_FLOWS[language] || DEMO_FLOWS.en)[selectedTemplate] : t.title} disabled={aiBusy}/><button className={`send-button ${aiBusy ? 'is-loading' : ''}`} type="submit" aria-label={aiBusy ? statusCopy[aiAction] || statusCopy.start : t.start} disabled={aiBusy}>{aiBusy ? <span className="button-spinner" aria-hidden="true"/> : '➜'}</button></form>
           {aiBusy && <div className="action-status" role="status" aria-live="polite"><span className="button-spinner" aria-hidden="true"/>{statusCopy[aiAction] || statusCopy.start}</div>}
           {aiError && <div className="error-block" role="alert"><p className="error-note">{aiError}</p>{pendingRetry && <button className="secondary-button" onClick={retryAssistant} disabled={aiBusy}>{ui.retry}</button>}{aiConfigured && <button className="secondary-button" onClick={continueInDemo} disabled={aiBusy}>{(MODE_SWITCH_COPY[language] || MODE_SWITCH_COPY.en).continueDemo}</button>}</div>}
-          {aiMode !== 'groq' && <p className="support-note">Speak in {({ hi: 'Hindi', te: 'Telugu', ta: 'Tamil', en: 'English' })[language] || 'your selected language'} or type below. The sample will ask one short follow-up.</p>}
+          {aiMode !== 'groq' && <p className="support-note">{DEMO_NOTE[language] || DEMO_NOTE.en}</p>}
         </>}
         </>}
       </section>
@@ -760,8 +794,8 @@ export default function App() {
       {aiError && <div className="error-block" role="alert"><p className="error-note">{aiError}</p>{pendingRetry && <button className="secondary-button" onClick={retryAssistant} disabled={aiBusy}>{ui.retry}</button>}{aiConfigured && <button className="secondary-button" onClick={continueInDemo} disabled={aiBusy}>{(MODE_SWITCH_COPY[language] || MODE_SWITCH_COPY.en).continueDemo}</button>}</div>}
       {active.stage === 'retry' && <div className="flow-card"><span className="step-icon">↻</span><p className="eyebrow">{ui.retry}</p><p className="flow-copy">{ui.aiFailure}</p></div>}
       {active.stage === 'confirm' && <div className="flow-card"><span className="step-icon">✍️</span><p className="eyebrow">{x.formatStep}</p><h1>{labelType(active.type, language)}</h1><p className="flow-copy">{((SESSION_TEXT[language] || SESSION_TEXT.en).formatConfirm || SESSION_TEXT.en.formatConfirm)[active.type] || SESSION_TEXT.en.formatConfirm.letter}</p><div className="button-row"><button className="primary-button" onClick={() => acceptType(active.type)} disabled={aiBusy}>✓ {x.yes}</button><button className="secondary-button" onClick={() => sendAssistantTurn(active.request || active.transcript || '', active, true)} disabled={aiBusy}>↻ {x.retry}</button></div><div className="format-options">{['letter', 'email', 'whatsapp'].map((type) => <button key={type} onClick={() => changeType(type)} disabled={aiBusy}>{labelType(type, language)}</button>)}</div></div>}
-      {active.stage === 'questions' && <div className="flow-card"><span className="step-icon">❓</span><p className="eyebrow">{x.detailsStep}</p><div className="progress-label">{x.oneQuestion}</div><h1>{active.question || `${(SESSION_TEXT[language] || SESSION_TEXT.en).fieldPrompt} ${displayFieldName(nextUnansweredField(active), language)}`}</h1>{!speechCaptureActive && <p className="flow-copy">{x.numberHint}</p>}<button className={`mic-button small ${speech.listening ? 'listening' : ''}`} onClick={() => speechCaptureActive ? speech.stop() : speech.start()} disabled={aiBusy || speech.finishing}>{speech.finishing ? (VOICE_COPY[language] || VOICE_COPY.en).finishing : speech.listening ? `✓ ${t.stop}` : `🎙 ${t.tap}`}</button><SpeechFeedback speech={speech} language={language}/>{!speechCaptureActive && <><div className="request-form answer-form"><input value={fieldInput || typed} onChange={(event) => { setFieldInput(event.target.value); setTyped(event.target.value); setAiError(''); setPendingRetry(null); }} placeholder={ui.answerPlaceholder}/><button className="send-button" onClick={() => submitAnswer(fieldInput || typed)} disabled={aiBusy}>➜</button></div><button className="text-button" onClick={skipAnswer} disabled={aiBusy}>{ui.skip}</button></>}</div>}
-      {active.stage === 'confirmField' && <div className="flow-card"><span className="step-icon">🔢</span><p className="eyebrow">{x.detailsStep}</p><h1>{ui.confirmField}</h1><p className="request-quote">{ui.confirmValue(displayFieldName(active.pendingFieldConfirmation?.field, language), groupedReadback(active.pendingFieldConfirmation?.value || ''))}</p><p className="prompt-line">{ui.confirmQuestion}</p><div className="button-row"><button className="primary-button" onClick={confirmSensitiveAnswer} disabled={aiBusy}>✓ {ui.yes}</button><button className="secondary-button" onClick={correctSensitiveAnswer} disabled={aiBusy}>{ui.no}</button></div></div>}
+      {active.stage === 'questions' && <div className="flow-card"><span className="step-icon">❓</span><p className="eyebrow">{x.detailsStep}</p><div className="progress-label">{x.oneQuestion}</div><h1>{active.question || `${(SESSION_TEXT[language] || SESSION_TEXT.en).fieldPrompt} ${displayFieldName(nextUnansweredField(active), language)}`}</h1>{!speechCaptureActive && <p className="flow-copy">{x.numberHint}</p>}<button className={`mic-button small ${speech.listening ? 'listening' : ''}`} onClick={() => speechCaptureActive ? speech.stop() : speech.start()} disabled={aiBusy || speech.finishing}>{speech.finishing ? (VOICE_COPY[language] || VOICE_COPY.en).finishing : speech.listening ? `✓ ${t.stop}` : `🎙 ${t.tap}`}</button><SpeechFeedback speech={speech} language={language}/>{!speechCaptureActive && <><form className="request-form answer-form" onSubmit={(event) => { event.preventDefault(); submitAnswer(fieldInput || typed); }}><input value={fieldInput || typed} onChange={(event) => { setFieldInput(event.target.value); setTyped(event.target.value); setAiError(''); setPendingRetry(null); }} placeholder={ui.answerPlaceholder}/><button className="send-button" type="submit" aria-label={t.next} disabled={aiBusy}>➜</button></form><button className="text-button" onClick={skipAnswer} disabled={aiBusy}>{ui.skip}</button></>}</div>}
+      {active.stage === 'confirmField' && <div className="flow-card"><span className="step-icon">🔢</span><p className="eyebrow">{x.detailsStep}</p><h1>{ui.confirmField}</h1><p className="request-quote">{ui.confirmValue(active.pendingFieldConfirmation?.field ? displayFieldName(active.pendingFieldConfirmation.field, language) : (READBACK_LABEL[language] || READBACK_LABEL.en), groupedReadback(active.pendingFieldConfirmation?.value || ''))}</p><p className="prompt-line">{ui.confirmQuestion}</p><div className="button-row"><button className="primary-button" onClick={confirmSensitiveAnswer} disabled={aiBusy}>✓ {ui.yes}</button><button className="secondary-button" onClick={correctSensitiveAnswer} disabled={aiBusy}>{ui.no}</button></div></div>}
       {active.stage === 'draft' && <div className="flow-card draft-card"><span className="step-icon">📄</span><p className="eyebrow">{x.draftStep}</p><div className="draft-type">{labelType(active.type, language)}</div><textarea className="draft-editor" value={active.draft || ''} onChange={(event) => updateSession({ ...active, draft: event.target.value })} aria-label={(SESSION_TEXT[language] || SESSION_TEXT.en).draftLabel}/><p className="flow-copy">{t.change}</p><button className="text-button talk-more" onClick={() => speechCaptureActive ? speech.stop() : speech.start()} disabled={speech.finishing}>{speechCaptureActive ? `✓ ${t.stop}` : `🎙 ${(VOICE_COPY[language] || VOICE_COPY.en).talkMore}`}</button><SpeechFeedback speech={speech} language={language}/><div className="button-row"><button className="primary-button" onClick={() => updateSession({ ...active, stage: 'finish' })}>{t.next} →</button><button className="secondary-button" onClick={copyDraft} disabled={actionBusy === 'copy'}>{actionBusy === 'copy' ? statusCopy.copying : t.copy}</button></div></div>}
       {active.stage === 'finish' && <div className="flow-card"><span className="step-icon">🌼</span><p className="eyebrow">{x.readyStep}</p><h1>{x.ready}</h1><p className="flow-copy">{active.type === 'letter' ? x.letterHelp : active.type === 'email' ? x.emailHelp : active.type === 'whatsapp' ? x.whatsappHelp : x.formHelp}</p><div className="draft-type finish-type">{labelType(active.type, language)}</div><pre className="finish-preview">{localDraft(active)}</pre><div className="button-row vertical"><button className="primary-button" onClick={() => active.type === 'whatsapp' ? window.open(`https://wa.me/?text=${encodeURIComponent(localDraft(active))}`, '_blank', 'noopener,noreferrer') : active.type === 'email' ? window.location.href = emailCompose(active) : window.print()}>{active.type === 'whatsapp' ? t.whatsapp : active.type === 'email' ? t.email : t.print}</button><button className="secondary-button" onClick={copyDraft} disabled={actionBusy === 'copy'}>{actionBusy === 'copy' ? statusCopy.copying : t.copy}</button></div><button className="text-button" onClick={() => { setActive(null); setTyped(''); setPendingRetry(null); }}>{t.done} · {x.toHome}</button></div>}
       <button className="delete-active" onClick={() => deleteSession(active.id)}>⌫ {x.deleteRequest}</button>
