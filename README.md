@@ -1,4 +1,4 @@
-# Akshara prototype
+# Akshara (prototype)
 
 Akshara helps older adults turn a spoken need into a letter, email, or WhatsApp message. The mobile-first prototype supports Hindi, Telugu, Tamil, and English, browser voice input with a typing fallback, editable drafts, saved requests, and print/copy/share actions.
 
