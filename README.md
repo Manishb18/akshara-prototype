@@ -19,6 +19,17 @@ npm install
 npm run dev
 ```
 
+## Environment variables
+
+The app runs in demo mode without a `.env` file or API key. Copy `.env.example` to `.env` only if you want to configure the optional Groq assistant.
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `PORT` | `3000` | Port used by the app server. Docker Compose exposes the app on port `3000`. |
+| `AI_PROVIDER` | unset (demo mode) | Set to `groq` to enable the Groq assistant. |
+| `GROQ_API_KEY` | unset | Groq API key; required when `AI_PROVIDER=groq`. Keep it private and configure it on the server. |
+| `GROQ_MODEL` | `openai/gpt-oss-120b` | Model used for Groq requests. |
+
 ## Optional AI
 
 To enable the interactive Groq assistant, set `AI_PROVIDER=groq` and your `GROQ_API_KEY` in `.env`, then restart the app. The key stays on the server. With the key configured, the home screen accepts an open spoken or typed request; the assistant infers whether a letter, email, or WhatsApp message fits, asks for missing details, and creates a specific draft. The language selected in the app controls assistant replies and the complete output. Mixed-language input is accepted, but the selected language remains the response language.
